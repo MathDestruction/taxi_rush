@@ -2,7 +2,7 @@
 
 Get a minibus full of commuters to the Civic Centre before 08:00. Beat rival taxis through a compressed Cape Town morning rush.
 
-[Gameplay and camera review](docs/race-review.md) · [Driving and mobile test plan](docs/cape-town.md) · [Production roadmap](docs/production.md)
+[Six modelling references and low-poly guide](docs/concepts/README.md) · [Gameplay and camera review](docs/race-review.md) · [Driving and mobile test plan](docs/cape-town.md) · [Production roadmap](docs/production.md)
 
 ## Taxi 01 · Vehicle reference
 
