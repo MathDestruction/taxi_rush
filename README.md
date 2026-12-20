@@ -15,14 +15,14 @@ Use this sheet for the high roof, segmented glass, yellow side stripe, woven rib
 Drive Taxi 01 freely across the road against two bot taxis, with an optional third. Only racing taxis count toward position. The original Woodstock, Foreshore and Harbour mock-ups below set the gameplay style. Their 3/11 indicators and older taxi graphics are placeholders.
 
 ### 02 · Delivery rider
-![Turquoise courier in five poses](docs/concepts/02-rider.png)
+![Checkers Sixty60 motorcyclist in five poses](docs/concepts/02-rider.png)
 
-The rider signals before drifting around slower traffic. The square box and helmet keep the silhouette readable from behind.
+The Checkers Sixty60 rider signals before drifting around slower traffic. The square box and helmet keep the silhouette readable from behind.
 
 ### 03 · City traffic
 ![Hatchback, bakkie and city bus](docs/concepts/03-traffic.png)
 
-Use the hatchback for braking cues, the bakkie for slower traffic and the bus for a longer overtake.
+Use the red VW Citi Golf for braking cues, the white Toyota Hilux double cab for slower traffic and the Golden Arrow electric bus for a longer overtake.
 
 ### 04 · Road hazards
 ![Dry and wet potholes, cones, barriers, drum and chevrons](docs/concepts/04-hazards.png)

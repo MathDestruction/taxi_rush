@@ -6,7 +6,7 @@ The [three studies](../README.md) explore different camera distances, liveries a
 
 1. Use the [five-view sheet](concepts/taxi-01.png) for the braided graphics and plain rear glass. Establish wheel centres, sliding door and window proportions. Use one body with colour variants for rivals.
 2. Put a simple van shape on a curved road before detailing the model. Start near 30% of frame height with the horizon around 40%. Compare with the closer market concept. Check that a player can see a hazard and steer around it at boost speed. Keep body roll and landing bounce separate from the camera.
-3. Use the [obstacle sheets](../README.md#obstacle-concepts) to model a cracked pothole, turquoise delivery scooter with a square box, lime charge token and hatchback from the driving camera. Test recognition at phone size, then add bakkies, MyCiTi-inspired buses and construction barriers. Keep pedestrians on pavements.
+3. Use the [obstacle sheets](../README.md#obstacle-concepts) to model a cracked pothole, Checkers Sixty60 motorcycle with a round headlamp, exposed engine, spoked wheels and square delivery box, lime charge token and red VW Citi Golf from the driving camera. Test recognition at phone size, then add white Toyota Hilux double cabs, Golden Arrow electric buses and construction barriers. Keep pedestrians on pavements.
 4. Build a reusable workshop wall, roller door, awning, vendor stall, pavement, tree and lamp. Vary paint and signs along Woodstock. Use a layered mountain silhouette before spending time on distant geometry.
 
 Keep editable Blender sources and export runtime models as GLB with consistent metre scale, separate wheels and simple collision shapes. Check each asset in the same daylight and chase view. Concept images are references only.
