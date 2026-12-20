@@ -22,7 +22,7 @@ The sliding door shuts at a Salt River rank. A passenger says, “My shift start
 
 Use a compressed route with original cartoon art. Start with corrugated workshop roofs and railway fencing. Pass Woodstock shopfronts and murals, then reveal the Foreshore flyovers and City Bowl towers. Keep Table Mountain’s flat top and Devil’s Peak legible above the skyline, with the harbour to the right on the westbound approach. Use slow distant layers and fast kerb posts to communicate speed. Test the scene without place names. Ask Cape Town players which city they see and where the route feels wrong.
 
-Give the white minibus a bold original stripe, a rear route placard and a slight lean in turns. Keep the camera high enough to see the road ahead. Reserve the strongest colours on the road for hazards and pickups. Put commuters at stops and behind the kerb.
+Give the white minibus a yellow side stripe, woven ribbons below the rear window and a slight lean in turns. Keep the camera high enough to see the road ahead. Reserve the strongest colours on the road for hazards and pickups. Put commuters at stops and behind the kerb.
 
 ## First playable target
 

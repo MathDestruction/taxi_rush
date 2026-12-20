@@ -4,7 +4,7 @@ The [three studies](../README.md) explore different camera distances, liveries a
 
 ## First asset pass
 
-1. Draw the white minibus from the front, side, rear and rear three-quarter view at matching scale. Use the harbour livery, vertical lamps, yellow belt line and CIVIC sign. Establish wheel centres, sliding door and window proportions. Use one body with colour variants for rivals.
+1. Use the [five-view sheet](concepts/taxi-01.png) for the braided graphics and plain rear glass. Establish wheel centres, sliding door and window proportions. Use one body with colour variants for rivals.
 2. Put a simple van shape on a curved road before detailing the model. Start near 30% of frame height with the horizon around 40%. Compare with the closer market concept. Check that a player can see a hazard and steer around it at boost speed. Keep body roll and landing bounce separate from the camera.
 3. Render a cracked pothole, turquoise delivery scooter with a square box, lime charge token and hatchback from the driving camera. Test recognition at phone size, then add bakkies, MyCiTi-inspired buses and construction barriers. Keep pedestrians on pavements.
 4. Build a reusable workshop wall, roller door, awning, vendor stall, pavement, tree and lamp. Vary paint and signs along Woodstock. Use a layered mountain silhouette before spending time on distant geometry.

@@ -4,7 +4,28 @@ Get a minibus full of commuters to the Civic Centre before 08:00. Beat rival tax
 
 [Gameplay and camera review](docs/race-review.md) · [Driving and mobile test plan](docs/cape-town.md) · [Production roadmap](docs/production.md)
 
-## First visual concepts
+## Taxi 01 · Vehicle reference
+
+![Front, side, rear and two three-quarter views](docs/concepts/taxi-01.png)
+
+Use this sheet for the high roof, segmented glass, yellow side stripe, woven ribbons and rear 100 disc. Match the unbadged sheet where the scene renders differ. Confirm dimensions before modelling.
+
+## Cape Town action studies
+
+These cinematic angles show vehicle details. Pull back for playable steering.
+
+### Woodstock · Market bend
+![Courier, hatchback and pothole](docs/concepts/market.png)
+
+### Foreshore · Freeway jump
+![Taxi above crossing traffic](docs/concepts/jump.png)
+
+### Sea Point · Coastal chase
+![Two taxis and a rider on the promenade road](docs/concepts/sea-point.png)
+
+## Earlier camera studies
+
+Foreshore is a district within Cape Town. The original direction signs are placeholders. Verify destinations and arrows against the approach before placing signs in the game.
 
 These are generated studies for a landscape phone screen. The instruments show sample values. The game is still in design.
 
@@ -24,4 +45,4 @@ Use the wider framing to reveal the landing. Replace the far concrete lip with a
 
 ![A lime pickup between a hatchback and a delivery rider on the harbour bend](docs/concepts/harbour.png)
 
-Use this taxi's rear stripe and navy glass as the starting point for the model. Keep the lightning symbol consistent between the pickup and the thumb gauge.
+Keep the lightning symbol consistent between the pickup and the thumb gauge.

@@ -39,7 +39,7 @@ Repeated props form distinct neighbourhoods. Market awnings and overhead pennant
 | Role | Proposed colour | Use |
 | --- | --- | --- |
 | Road | Slate #454D59 | Quiet midtone under white paint and warning shapes |
-| Taxi | Warm white #FFF4DA with navy #142F43 | Bright roof, dark rear glass, unmistakable route board and diagonal stripe |
+| Taxi | Warm white #FFF4DA with navy #142F43 | Bright roof, dark rear glass, woven ribbon and round 100 disc |
 | Distance | Mountain blue #708CA3 and sky #74CDE3 | Separate Table Mountain from nearer roofs through value and haze |
 | Street | Clay #C26849 and sage #719470 | Workshop brick, corrugated sheds and trees |
 | Action | Electric lime #C1F64C and orange #FF6939 | Charge and danger respectively, always paired with a distinct shape |
