@@ -10,20 +10,26 @@ Get a minibus full of commuters to the Civic Centre before 08:00. Beat rival tax
 
 Use this sheet for the high roof, segmented glass, yellow side stripe, woven ribbons and rear 100 disc. Match the unbadged sheet where the scene renders differ. Confirm dimensions before modelling.
 
-## Cape Town action studies
+## Obstacle concepts
 
-These cinematic angles show vehicle details. Pull back for playable steering.
+Drive Taxi 01 freely across the road against two bot taxis, with an optional third. Only racing taxis count toward position. The original Woodstock, Foreshore and Harbour mock-ups below set the gameplay style. Their 3/11 indicators and older taxi graphics are placeholders.
 
-### Woodstock · Market bend
-![Courier, hatchback and pothole](docs/concepts/market.png)
+### 02 · Delivery rider
+![Turquoise courier in five poses](docs/concepts/02-rider.png)
 
-### Foreshore · Freeway jump
-![Taxi above crossing traffic](docs/concepts/jump.png)
+The rider signals before drifting around slower traffic. The square box and helmet keep the silhouette readable from behind.
 
-### Sea Point · Coastal chase
-![Two taxis and a rider on the promenade road](docs/concepts/sea-point.png)
+### 03 · City traffic
+![Hatchback, bakkie and city bus](docs/concepts/03-traffic.png)
 
-## Earlier camera studies
+Use the hatchback for braking cues, the bakkie for slower traffic and the bus for a longer overtake.
+
+### 04 · Road hazards
+![Dry and wet potholes, cones, barriers, drum and chevrons](docs/concepts/04-hazards.png)
+
+The cracked edge marks both pothole variants. Use cones to preview a narrowing road and chevrons to point toward the open side.
+
+## Preferred gameplay style
 
 Foreshore is a district within Cape Town. The original direction signs are placeholders. Verify destinations and arrows against the approach before placing signs in the game.
 
@@ -46,3 +52,16 @@ Use the wider framing to reveal the landing. Replace the far concrete lip with a
 ![A lime pickup between a hatchback and a delivery rider on the harbour bend](docs/concepts/harbour.png)
 
 Keep the lightning symbol consistent between the pickup and the thumb gauge.
+
+## Cinematic studies
+
+These cinematic angles show vehicle details. Pull back for playable steering.
+
+### Woodstock · Market bend
+![Courier, hatchback and pothole](docs/concepts/market.png)
+
+### Foreshore · Freeway jump
+![Taxi above crossing traffic](docs/concepts/jump.png)
+
+### Sea Point · Coastal chase
+![Two taxis and a rider on the promenade road](docs/concepts/sea-point.png)
