@@ -4,9 +4,7 @@ First design proposal for mobile review. No game code yet.
 
 ## What we know
 
-The brief describes [Meter Down](https://meterdown.dhaiwat.com/) as a cartoon race with traffic, hazards, boosts and competition. A 390 × 844 touch-enabled Chromium session failed before the page loaded. The cloud proxy returned HTTP 403. No gameplay or screenshots were available. Everything below is a Taxi Rush proposal. Timings are starting points for playtesting.
-
-When access or a recording is available, review one clean run and one messy run. Log timestamps and capture the following moments for private reference.
+See the [recording review and visual direction](race-review.md) for evidence from the supplied gameplay montage. It shows close overtakes, charge pickups, body roll and a flyover jump. We still need to test the following questions. The Cape Town mechanics and timings below are design proposals.
 
 | Moment | What to measure | Why it matters |
 | --- | --- | --- |
@@ -28,17 +26,17 @@ Give the white minibus a bold original stripe, a rear route placard and a slight
 
 ## First playable target
 
-- Run a 60–90 second trip with automatic acceleration. Tap the left or right half to change one of three lanes. Support arrow keys. Buffer one extra tap and cancel stale inputs when paused.
+- Run a 60–90 second trip with automatic acceleration. Try continuous steering with a left-thumb drag or arrow keys. Keep three marked lanes for traffic and allow the taxi to move between them. Clear inputs when paused.
 - Use a cracked rim and dark centre for a stationary pothole. Cars brake with visible lights. A turquoise grocery courier signals before moving one lane. Teach each cue alone before mixing hazards.
-- Collect a lightning token to bank one two-second burst. Tap a dedicated boost button to use it on a clear stretch. Consume the tap so it cannot also steer. Give a collision a short slowdown and recovery window. Never penalise the same contact twice.
+- Collect charge and hold a dedicated right-thumb button to spend it. Compare with a single tap for a two-second burst. Consume the tap so it cannot also steer. Give a collision a short slowdown and recovery window. Never penalise the same contact twice.
 - Make a timely arrival the primary goal. Show race place separately so finishing first but late has a clear meaning. Start with two clearly labelled computer rivals. Let the player retry the same traffic pattern with one tap.
 - Keep the clock, position and remaining distance above the road. Pause on backgrounding. Resume with a countdown. Provide visible cues with sound muted and a reduced-motion option.
 
 ## Decisions and build order
 
-1. **Prove the drive.** Start with TypeScript, Vite and a Canvas 2D road projected into perspective. Scale sprites by depth. Keep lane, distance, speed and collision calculations independent of screen size. Use a fixed simulation step and seeded traffic. A low-poly Three.js scene is a good alternative if turns and camera movement become central, with extra modelling and phone GPU work. The [web development skills pack](https://github.com/MathDestruction/webdev-3d-skills) includes React Three Fiber and WebGL QA guidance for that path.
+1. **Prove the drive.** Start with the 30-second test route in the review. Use TypeScript, Vite and Three.js with a low-poly minibus, a curved road mesh and simple shadows. Track distance along the road and lateral offset separately from body lean. Keep lane, distance, speed and collision calculations independent of screen size. Use a fixed simulation step and seeded traffic. Profile the jump and crowded turn on a phone before adding detailed geometry. The [web development skills pack](https://github.com/MathDestruction/webdev-3d-skills) includes React Three Fiber and WebGL QA guidance for that path.
 2. **Prove fairness.** Check reachable lanes through each upcoming hazard group using actual lane-change duration and maximum boost speed. Reject patterns without an escape. Test rapid taps, boost near a pothole, impact recovery and finishing during a slowdown. Replay identical timed inputs at 30 and 60 Hz and compare the finish order.
-3. **Make the commute recognisable.** Add the three scenery sections, minibus and distinct traffic silhouettes. Check portrait layouts at 360 × 800 and 390 × 844, then test on Android Chrome and iPhone Safari. Aim for smooth 60 fps and measure the worst busy section on a real midrange phone. Verify one-handed retry, safe areas and interruption recovery.
+3. **Make the commute recognisable.** Add the three scenery sections, minibus and distinct traffic silhouettes. Check landscape layouts at 800 × 360 and 844 × 390 and portrait layouts at 360 × 800 and 390 × 844, then test on Android Chrome and iPhone Safari. Aim for smooth 60 fps and measure the worst busy section on a real midrange phone. Verify one-handed retry, safe areas and interruption recovery.
 4. **Race other people.** A daily course with shared traffic and recorded opponent runs lets friends compete at different times. Store the course seed, simulation version and timed inputs. Validate runs server-side before ranking. Live racing would need a shared clock, authoritative simulation and reconnect handling. Choose it earlier if simultaneous racing is essential.
 5. **Add Joburg after Cape Town plays well.** Keep skyline layers, streetside props, route signs and colour palette in city data. Try the Hillbrow Tower and Nelson Mandela Bridge on a separate route. Reuse the driving rules.
 
