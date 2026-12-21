@@ -26,6 +26,8 @@ Give the white minibus a yellow side stripe, woven ribbons below the rear window
 
 ## First playable target
 
+First validate this experience with simple placeholder vehicles, obstacles and scenery. Replace them with approved assets only after the gameplay and mechanics feel right.
+
 - Run a 60–90 second trip with automatic acceleration. Steer Taxi 01 continuously with a left-thumb drag or arrow keys. Allow any position across the drivable width, including straddling markings. Never snap or recenter to a lane. Clear inputs when paused.
 - Use a cracked rim and dark centre for a stationary pothole. Cars brake with visible lights. A turquoise grocery courier signals before moving sideways. Teach each cue alone before mixing hazards.
 - Collect charge and hold a dedicated right-thumb button to spend it. Compare with a single tap for a two-second burst. Consume the tap so it cannot also steer. Give a collision a short slowdown and recovery window. Never penalise the same contact twice.

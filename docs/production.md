@@ -2,7 +2,13 @@
 
 The [three studies](../README.md) explore different camera distances, liveries and interface treatments. The [video review](race-review.md) records the evidence behind them. The [Cape Town guide](cape-town.md) sets out the controls, fairness checks and mobile workflow. The choices below are proposals.
 
-## First asset pass
+## First playable prototype
+
+Use placeholder shapes and colours for the player taxi, two bot taxis, traffic, potholes, boost pickups and scenery. Keep the approved artwork as reference. Prioritise the chase camera, continuous steering across the road, speed, collisions, boost, race position and retry. Test a short course on a phone and refine the feel with the player before introducing finished assets. Add a third bot only if useful for playtesting.
+
+After the gameplay and mechanics are approved, replace placeholders incrementally with reviewed low-poly assets. Tripo and other model-generation tools are optional for that later stage.
+
+## Asset pass after gameplay approval
 
 1. Use the [five-view sheet](concepts/taxi-01.png) for the braided graphics and plain rear glass. Establish wheel centres, sliding door and window proportions. Use one body with colour variants for rivals.
 2. Put a simple van shape on a curved road before detailing the model. Start near 30% of frame height with the horizon around 40%. Compare with the closer market concept. Check that a player can see a hazard and steer around it at boost speed. Keep body roll and landing bounce separate from the camera.
