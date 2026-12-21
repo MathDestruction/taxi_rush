@@ -324,7 +324,7 @@ export function draw(r) {
       o.type === "bike" ? 0x00c5c0 : o.type === "car" ? 0xe93737 : 0x58ce65,
     ));
     const rel = ((o.d - d + 1.5 * length) % length) - length / 2;
-    m.visible = rel > -16 && rel < 190 && !o.cool;
+    m.visible = rel > -16 && rel < 190 && !(o.type === "charge" && o.cool);
     if (m.visible) {
       place(m, o.d % length, o.x);
       if (o.type === "charge") m.position.y += 0.2 * Math.sin(r.time * 6);

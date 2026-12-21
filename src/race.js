@@ -51,19 +51,22 @@ export function createRace(length) {
     done: false,
   };
 }
-export function update(r, axis, boost) {
+export function update(r, axis, boost, brake = false) {
   if (r.done) return;
   const dt = step;
   r.time += dt;
   r.hit = Math.max(0, r.hit - dt);
   r.glow = Math.max(0, r.glow - dt);
-  r.active = boost && r.charge > 0;
+  r.braking = brake;
+  r.active = !brake && boost && r.charge > 0;
   if (r.active) r.charge = Math.max(0, r.charge - dt * 0.16);
   r.vx += (axis * 12 - r.vx) * dt * 13;
   r.x = clamp(r.x + r.vx * dt, -6.8, 6.8);
   if (Math.abs(r.x) === 6.8) r.vx = 0;
-  r.speed +=
-    ((r.active ? 37.5 : 29) - r.speed) * dt * (r.hit > 0.36 ? 0.35 : 2.1);
+  if (brake) r.speed = Math.max(Math.min(9, r.speed), r.speed - 32 * dt);
+  else
+    r.speed +=
+      ((r.active ? 37.5 : 29) - r.speed) * dt * (r.hit > 0.36 ? 0.35 : 2.1);
   r.d += r.speed * dt;
   for (const o of r.objects) {
     o.d += o.v * dt;
@@ -78,7 +81,21 @@ export function update(r, axis, boost) {
       car: 1.93,
       bus: 2.15,
     }[o.type];
+    // Keep the impact latched until the taxi has cleared this vehicle.
+    if (o.contact && (Math.abs(delta) > 8 || Math.abs(o.x - r.x) > width + 0.3))
+      o.contact = false;
     if (
+      o.contact &&
+      o.v &&
+      Math.abs(delta) < (o.type === "bus" ? 6.8 : 4.2) &&
+      Math.abs(o.x - r.x) < width
+    ) {
+      const side = o.x > r.x ? 1 : -1;
+      o.x = clamp(r.x + side * width, -6.8, 6.8);
+      r.x = clamp(o.x - side * width, -6.8, 6.8);
+    }
+    if (
+      o.contact ||
       o.cool ||
       Math.abs(delta) > (o.type === "bus" ? 6 : o.v ? 3 : 1.6) ||
       Math.abs(o.x - r.x) > width
@@ -89,6 +106,7 @@ export function update(r, axis, boost) {
       r.charge = Math.min(1, r.charge + 0.38);
       r.glow = 0.45;
     } else if (!r.hit) {
+      o.contact = true;
       o.cool = 1.3;
       r.hit = 0.64;
       r.speed *= o.type === "hole" ? 0.72 : 0.81;

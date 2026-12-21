@@ -12,7 +12,7 @@ $("app").insertAdjacentHTML(
 <div id="speed"></div><button id="boost">⚡ BOOST <span><i id="fill"></i></span></button>
 <div id="cue"></div></div>
 <div id="overlay"><section><small>CAPE TOWN &nbsp; / &nbsp; 01</small><h1 id="title">TAXI RUSH</h1>
-<p id="help">Drag to steer · Hold boost to pass</p><button id="start">Start race →</button></section></div>`,
+<p id="help">Drag sideways to steer<br>Swipe or hold ↑ boost · ↓ brake</p><button id="start">Start race →</button></section></div>`,
 );
 const map = $("map").getContext("2d");
 const route = new Path2D();
@@ -25,6 +25,7 @@ let race = createRace(length),
   mode = "menu",
   drag,
   pressed,
+  pulse,
   acc = 0,
   last = performance.now();
 const keys = new Set();
@@ -32,6 +33,7 @@ function clear() {
   keys.clear();
   drag = null;
   pressed = null;
+  pulse = null;
 }
 function overlay(next) {
   mode = next;
@@ -68,22 +70,63 @@ addEventListener("keydown", (e) => {
     else if (mode === "paused") start();
   }
   if (mode !== "drive") return;
-  if (["ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
+  if (
+    ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"].includes(
+      e.code,
+    )
+  )
+    e.preventDefault();
   keys.add(e.code);
 });
 addEventListener("keyup", (e) => keys.delete(e.code));
 canvas.onpointerdown = (e) => {
   if (mode !== "drive" || drag) return;
   canvas.setPointerCapture(e.pointerId);
-  drag = { id: e.pointerId, from: e.clientX, origin: race.x, target: race.x };
+  pulse = null;
+  drag = {
+    id: e.pointerId,
+    x: e.clientX,
+    y: e.clientY,
+    target: race.x,
+    began: race.time,
+    action: 0,
+    moved: false,
+    zone:
+      e.clientY < innerHeight * 0.33
+        ? 1
+        : e.clientY > innerHeight * 0.67
+          ? -1
+          : 0,
+  };
 };
 canvas.onpointermove = (e) => {
-  if (drag?.id === e.pointerId)
+  if (drag?.id !== e.pointerId) return;
+  const dx = e.clientX - drag.x;
+  const dy = drag.y - e.clientY;
+  if (Math.abs(dx) > 5 || Math.abs(dy) > 8) drag.moved = true;
+  if (Math.abs(dx) > 3) {
     drag.target = clamp(
-      drag.origin + ((e.clientX - drag.from) * 18) / Math.min(innerWidth, 460),
+      drag.target + (dx * 18) / Math.min(innerWidth, 460),
       -6.8,
       6.8,
     );
+    drag.x = e.clientX;
+  }
+  // A smaller release threshold avoids flicker while cornering.
+  if (Math.abs(dy) >= clamp(innerHeight * 0.07, 24, 44)) {
+    drag.held = false;
+    drag.action = Math.sign(dy);
+  } else if (Math.abs(dy) < 14 && !drag.held) drag.action = 0;
+};
+canvas.onpointerup = (e) => {
+  if (drag?.id !== e.pointerId) return;
+  if (drag.action && !drag.held && race.time - drag.began < 0.28) {
+    pulse = {
+      action: drag.action,
+      until: race.time + (drag.action > 0 ? 0.85 : 0.48),
+    };
+  }
+  drag = null;
 };
 canvas.onlostpointercapture = (e) => {
   if (drag?.id === e.pointerId) drag = null;
@@ -101,8 +144,15 @@ function hud(r) {
     Math.floor(r.time / 60) + ":" + (r.time % 60).toFixed(1).padStart(4, "0");
   $("speed").innerHTML = Math.round(r.speed * 3.6) + "<small>KM/H</small>";
   $("fill").style.width = r.charge * 100 + "%";
-  $("cue").textContent = r.glow ? "⚡ CHARGE" : r.hit ? "BUMP!" : "";
-  $("hud").className = r.hit > 0.44 ? "impact" : r.active ? "fast" : "";
+  $("cue").textContent = r.braking
+    ? "BRAKE"
+    : r.glow
+      ? "⚡ CHARGE"
+      : r.hit
+        ? "BUMP!"
+        : "";
+  $("hud").className =
+    r.hit > 0.44 ? "impact" : r.braking ? "braking" : r.active ? "fast" : "";
   map.clearRect(0, 0, 240, 170);
   map.strokeStyle = "#fff5d8";
   map.lineWidth = 7;
@@ -122,7 +172,23 @@ function loop(now) {
         ? clamp((drag.target - race.x) * 0.58, -1, 1)
         : Number(keys.has("KeyD") || keys.has("ArrowRight")) -
           Number(keys.has("KeyA") || keys.has("ArrowLeft"));
-      update(race, axis, pressed != null || keys.has("Space"));
+      if (drag && !drag.moved && race.time - drag.began >= 0.23) {
+        drag.held = true;
+        drag.action = drag.zone;
+      }
+      const action =
+        drag?.action ?? (pulse?.until > race.time ? pulse.action : 0);
+      const brake = action < 0 || keys.has("ArrowDown") || keys.has("KeyS");
+      update(
+        race,
+        axis,
+        action > 0 ||
+          pressed != null ||
+          keys.has("Space") ||
+          keys.has("ArrowUp") ||
+          keys.has("KeyW"),
+        brake,
+      );
       acc -= step;
     }
     if (race.done) overlay("finished");
@@ -133,7 +199,7 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 if (matchMedia("(pointer:fine)").matches)
-  $("help").textContent = "A / D or arrows to steer · Hold Space to boost";
+  $("help").textContent = "← → steer · ↑ or Space boost · ↓ brake";
 addEventListener("resize", () => draw(race));
 hud(race);
 draw(race);

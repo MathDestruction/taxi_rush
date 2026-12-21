@@ -181,3 +181,8 @@ p {
   height: 16px;
   border-inline: 4px solid currentColor;
 }
+.braking #speed,
+.braking #cue {
+  background: #932a29;
+  color: white;
+}
