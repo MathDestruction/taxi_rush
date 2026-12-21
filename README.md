@@ -65,3 +65,9 @@ These cinematic angles show vehicle details. Pull back for playable steering.
 
 ### Sea Point · Coastal chase
 ![Two taxis and a rider on the promenade road](docs/concepts/sea-point.png)
+
+## Play the driving prototype
+
+Run `npm ci` and `npm run dev`, then open the local address Vite prints. The landscape prototype uses placeholder vehicles and scenery. Drag across the road to steer and hold BOOST to spend charge. On a keyboard use arrows or A/D and hold Space. Collect green diamonds to refill charge, avoid potholes and traffic, and race two computer taxis to the finish. Pause with the button or Escape. The roadside repeats along the course, and the race can be replayed at the finish.
+
+This is a first handling test. The straight road and simplified rivals are placeholders for future turns and more varied behaviour. The camera, acceleration, collision penalty and boost are starting values to refine through playtesting.
