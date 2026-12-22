@@ -1,6 +1,6 @@
 import { enable, feedback, quiet } from "./feedback.js";
 import "./style.css";
-import { canvas, draw } from "./world.js";
+import { canvas, canRender, draw } from "./world.js";
 import { length, curvature } from "./track.js";
 import { districtAt } from "./course.js";
 import { advanceFrame, createRace } from "./race.js";
@@ -8,7 +8,6 @@ import { drivingInput } from "./input.js";
 import { hud, clock } from "./hud.js";
 
 const $ = (id) => document.getElementById(id);
-$("app").prepend(canvas);
 let race = createRace(length, curvature);
 let bestTime = Infinity;
 $("location").textContent = `Cape Town · ${(length / 1000).toFixed(2)} km`;
@@ -110,11 +109,23 @@ function loop(now) {
   last = now;
   requestAnimationFrame(loop);
 }
-if (matchMedia("(pointer:fine)").matches)
-  $("help").textContent = "← → steer  ·  ↑ or Space boost  ·  ↓ brake";
-addEventListener("resize", () => {
-  controls.clear();
+if (canRender) {
+  $("app").prepend(canvas);
+  if (matchMedia("(pointer:fine)").matches)
+    $("help").textContent = "← → steer  ·  ↑ or Space boost  ·  ↓ brake";
+  addEventListener("resize", () => {
+    controls.clear();
+    draw(race);
+  });
   draw(race);
-});
-draw(race);
-requestAnimationFrame(loop);
+  $("start").disabled = false;
+  $("start").textContent = "Start race";
+  requestAnimationFrame(loop);
+} else {
+  $("app").classList.add("unavailable");
+  $("start").hidden = $("audio").hidden = true;
+  $("goal").textContent = "3D view unavailable";
+  $("help").textContent =
+    "This race needs WebGL 2. Try opening the link in Safari or Chrome, or watch the clip below.";
+  $("clip").hidden = false;
+}

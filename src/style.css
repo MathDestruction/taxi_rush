@@ -303,6 +303,19 @@ p {
     sans-serif;
   margin: 8px 0 20px;
 }
+#clip {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+}
+#app.unavailable {
+  height: 100dvh;
+  background: url("/cape-town-grid.jpg") center / cover;
+}
+.unavailable section {
+  max-width: min(100%, 365px);
+}
+#clip,
 #start {
   border-radius: 10px;
   background: var(--lime);

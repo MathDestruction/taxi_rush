@@ -10,8 +10,19 @@ export { length, point, curvature } from "./track.js";
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const scene = new T.Scene();
 const camera = new T.PerspectiveCamera(57, 1, 0.1, 280);
-const renderer = new T.WebGLRenderer({ antialias: true });
-export const canvas = renderer.domElement;
+export const canvas = document.createElement("canvas");
+function createRenderer() {
+  try {
+    const context = canvas.getContext("webgl2", { antialias: true });
+    if (!context) return null;
+    return new T.WebGLRenderer({ canvas, context, antialias: true });
+  } catch (error) {
+    console.warn("Could not start the 3D view", error);
+    return null;
+  }
+}
+const renderer = createRenderer();
+export const canRender = Boolean(renderer);
 function resize() {
   const { clientWidth: w, clientHeight: h } = document.documentElement;
   camera.aspect = w / h;
@@ -19,17 +30,19 @@ function resize() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.setSize(w, h, false);
 }
-resize();
-addEventListener("resize", resize);
+if (canRender) {
+  resize();
+  addEventListener("resize", resize);
+}
 scene.background = new T.Color(0x66cafa);
 scene.fog = new T.Fog(0xc1e4f7, 66, 245);
 scene.add(new T.HemisphereLight(0xfffaff, 0xffdcc1, 1.95));
 const sun = new T.DirectionalLight(0xfff4df, 2.15);
 sun.position.set(-50, 85, 25);
 scene.add(sun);
-const crossing = buildTown(scene);
-const backdrop = skyline();
-scene.add(backdrop);
+const crossing = canRender && buildTown(scene);
+const backdrop = canRender && skyline();
+if (canRender) scene.add(backdrop);
 
 function model(type, color) {
   const m = vehicle(type, color);

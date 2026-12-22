@@ -4,6 +4,12 @@
 
 Drive the white minibus ahead of the gold and violet rivals. The 2.16 km loop compresses six areas of Cape Town. It is a fictional route for testing controls, obstacles and sightlines. Every scene uses placeholder geometry. The screenshots show the playable Three.js build in Chromium at 844 × 390 or 390 × 844.
 
+[Watch the 16-second gameplay clip](https://taxi-rush-beryl.vercel.app/cape-town-playtest.mp4) · [MP4 in the repo](../../public/cape-town-playtest.mp4)
+
+The silent clip cuts between three parts of one scripted lap. Watch the opening overtake, the narrowing road in Woodstock at 6 seconds and the approach to the Foreshore jump at 11 seconds. Chromium rendered the game at fixed intervals for the recording.
+
+If a browser cannot start WebGL 2, the menu shows a still of the starting grid and a **Watch gameplay** link. Try the game link in a standalone browser to drive. The video downloads only when opened.
+
 ## A lap on a phone
 
 ### Salt River and Woodstock
