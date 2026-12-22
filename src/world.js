@@ -35,6 +35,12 @@ function place(o, d, x = 0) {
   o.position.copy(p);
   o.rotation.y = yaw;
 }
+export function curvature(d) {
+  const a = path.getTangentAt(wrap(d - 4)),
+    b = path.getTangentAt(wrap(d + 4));
+  return (a.x * b.z - a.z * b.x) / 8;
+}
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(57, 1, 0.1, 650);
 const renderer = new T.WebGLRenderer({ antialias: true });
@@ -292,6 +298,13 @@ const jets = [-1, 1].map((s) =>
   part(taxi, 0xff8322, s * 0.77, 0.49, 3, 1, 1, 1.8, flame),
 );
 const bots = [vehicle("van", gold), vehicle("van", 0xa882f5)];
+const botJets = bots.map((m) =>
+  jets.map((j) => {
+    const copy = j.clone();
+    m.add(copy);
+    return copy;
+  }),
+);
 const cars = [
   vehicle("car", gold),
   vehicle("car", 0xd54439),
@@ -304,12 +317,11 @@ export function draw(r) {
     air = d > start + ramp && d < start + ramp + gap;
   place(taxi, d, r.x);
   taxi.rotation.order = "YXZ";
-  taxi.rotation.z = r.vx * 0.012 + Math.sin(r.time * 35) * r.hit * 0.12;
-  taxi.rotation.y -= r.vx * 0.009;
-  taxi.rotation.x = Math.atan(
-    (height(d - start + 2) - height(d - start - 2)) / 4,
-  );
-  taxi.position.y += Math.abs(Math.sin(r.time * 26)) * r.hit * 0.28;
+  taxi.rotation.z = r.roll;
+  taxi.rotation.y -= Math.atan2(r.vx, Math.max(18, r.speed)) * 0.5;
+  taxi.rotation.x =
+    r.pitch + Math.atan((height(d - start + 2) - height(d - start - 2)) / 4);
+  taxi.position.y += r.lift + r.bounce + Math.abs(r.roll) * 0.6;
   place(shadow, d, r.x);
   shadow.position.y += 0.055;
   shadow.visible = !air;
@@ -317,7 +329,13 @@ export function draw(r) {
     j.visible = r.active;
     j.scale.z = 2 + 0.5 * Math.sin(r.time * 50);
   });
-  r.rivals.forEach((b, i) => place(bots[i], b.d, b.x));
+  r.rivals.forEach((b, i) => {
+    const m = bots[i];
+    place(m, b.d, b.x);
+    m.rotation.z = b.vx * 0.014;
+    m.rotation.y -= b.vx * 0.013;
+    botJets[i].forEach((j) => (j.visible = b.active));
+  });
   r.objects.forEach((o, i) => {
     const m = (pool[i] ??= vehicle(
       o.type,
@@ -337,15 +355,23 @@ export function draw(r) {
       .add(crossing.position);
     o.rotation.y = crossing.rotation.y - Math.PI / 2;
   });
-  const behind = camera.aspect < 1 ? 14 : 10;
-  const eye = frame(d - behind, r.x * 0.74).p,
-    focus = frame(d + 15, r.x * 0.52).p;
-  const lift = Math.max(0, 1 - Math.abs(d - start - 48) / 45);
-  eye.y = 4.65 + h + lift * 5;
+  const motion = reduced.matches ? 0 : 1;
+  const lift = Math.max(0, 1 - Math.abs(d - start - 48) / 54);
+  const behind =
+    (camera.aspect < 1 ? 14 : 10) + lift * 3 + motion * r.thrust * 0.6;
+  const eye = frame(d - behind, r.cameraX * 0.81).p;
+  const focus = frame(d + 15, r.x * 0.55 + r.vx * 0.09).p;
+  eye.y =
+    4.6 +
+    h +
+    lift * 5 +
+    r.lift * 0.5 +
+    motion * (r.bounce * 0.32 + r.shock * Math.sin(r.time * 64) * 0.15);
   focus.y = 0.45 + h * 0.6 - lift * 2;
   camera.position.copy(eye);
   camera.lookAt(focus);
-  camera.fov = 56 + r.speed * 0.075 + Math.max(0, r.speed - 29) * 0.65;
+  camera.rotateZ(-r.roll * 0.12 * motion);
+  camera.fov = 55 + motion * (r.speed * 0.1 + r.thrust * 6 + lift * 3);
   camera.updateProjectionMatrix();
   renderer.render(scene, camera);
 }

@@ -186,3 +186,53 @@ p {
   background: #932a29;
   color: white;
 }
+#audio {
+  display: block;
+  margin: 10px auto 0;
+  background: none;
+  border: none;
+  font: 600 13px Arial;
+  padding: 6px;
+  color: #a3edff;
+}
+#hud #wind {
+  inset: 0;
+  border: 0;
+  box-shadow: none;
+  background: repeating-conic-gradient(
+    from 20deg,
+    transparent 0deg 11deg,
+    #fff9 11.1deg 11.35deg,
+    transparent 11.4deg 19deg
+  );
+  mask-image: radial-gradient(
+    ellipse closest-side,
+    transparent 77%,
+    black 150%
+  );
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hud.fast #wind {
+    opacity: 0.86;
+    animation: wind 0.32s linear infinite;
+  }
+  @keyframes wind {
+    to {
+      transform: scale(1.16);
+      opacity: 0.12;
+    }
+  }
+}
+@media (max-height: 420px) {
+  section {
+    padding: 12px 18px;
+  }
+  p {
+    margin: 6px 0 10px;
+  }
+  #audio {
+    margin-top: 4px;
+  }
+}

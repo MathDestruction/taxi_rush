@@ -1,18 +1,19 @@
+import { enable, feedback, quiet } from "./feedback";
 import "./style.css";
-import { canvas, draw, length, point } from "./world";
+import { canvas, draw, length, point, curvature } from "./world";
 import { createRace, step, update, clamp } from "./race";
 const $ = (id) => document.getElementById(id);
 $("app").append(canvas);
 $("app").insertAdjacentHTML(
   "beforeend",
   `
-<div id="hud">
+<div id="hud"><div id="wind"></div>
 <div id="rank"></div><button id="pause" aria-label="Pause"></button><div id="clock"></div>
 <canvas id="map" width="240" height="170"></canvas>
 <div id="speed"></div><button id="boost">⚡ BOOST <span><i id="fill"></i></span></button>
 <div id="cue"></div></div>
 <div id="overlay"><section><small>CAPE TOWN &nbsp; / &nbsp; 01</small><h1 id="title">TAXI RUSH</h1>
-<p id="help">Drag sideways to steer<br>Swipe or hold ↑ boost · ↓ brake</p><button id="start">Start race →</button></section></div>`,
+<p id="help">Drag sideways to steer<br>Swipe or hold ↑ boost · ↓ brake</p><button id="start">Start race →</button><button id="audio" aria-pressed="true">Sound + vibration on</button></section></div>`,
 );
 const map = $("map").getContext("2d");
 const route = new Path2D();
@@ -21,7 +22,7 @@ function coords(d) {
   return [23 + p.x * 0.46, 103 + p.z * 0.373];
 }
 for (let i = 0; i <= 200; i++) route.lineTo(...coords((i * length) / 200));
-let race = createRace(length),
+let race = createRace(length, curvature),
   mode = "menu",
   drag,
   pressed,
@@ -35,7 +36,16 @@ function clear() {
   pressed = null;
   pulse = null;
 }
+let sound = true;
+$("audio").onclick = () => {
+  sound = !sound;
+  $("audio").setAttribute("aria-pressed", String(sound));
+  $("audio").textContent = sound
+    ? "Sound + vibration on"
+    : "Sound + vibration off";
+};
 function overlay(next) {
+  quiet();
   mode = next;
   clear();
   $("overlay").hidden = false;
@@ -48,7 +58,8 @@ function overlay(next) {
   $("start").textContent = next === "paused" ? "Resume →" : "Race again →";
 }
 function start() {
-  if (mode !== "paused") race = createRace(length);
+  if (sound) enable();
+  if (mode !== "paused") race = createRace(length, curvature);
   mode = "drive";
   clear();
   acc = 0;
@@ -152,7 +163,7 @@ function hud(r) {
         ? "BUMP!"
         : "";
   $("hud").className =
-    r.hit > 0.44 ? "impact" : r.braking ? "braking" : r.active ? "fast" : "";
+    r.shock > 0.55 ? "impact" : r.braking ? "braking" : r.active ? "fast" : "";
   map.clearRect(0, 0, 240, 170);
   map.strokeStyle = "#fff5d8";
   map.lineWidth = 7;
@@ -169,7 +180,7 @@ function loop(now) {
     acc += Math.min(0.2, Math.max(0, (now - last) / 1000));
     while (acc >= step) {
       const axis = drag
-        ? clamp((drag.target - race.x) * 0.58, -1, 1)
+        ? clamp((drag.target - race.x) * 0.43, -1, 1)
         : Number(keys.has("KeyD") || keys.has("ArrowRight")) -
           Number(keys.has("KeyA") || keys.has("ArrowLeft"));
       if (drag && !drag.moved && race.time - drag.began >= 0.23) {
@@ -191,6 +202,7 @@ function loop(now) {
       );
       acc -= step;
     }
+    feedback(race, sound);
     if (race.done) overlay("finished");
     hud(race);
     draw(race);
