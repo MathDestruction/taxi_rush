@@ -39,6 +39,7 @@ export function createRace(length, curvature = () => 0) {
     shock: 0,
     air: false,
     events: [],
+    stats: { pickups: 0, passes: 0, impacts: 0 },
     lift: 0,
     steer: 0,
     time: 0,
@@ -72,6 +73,7 @@ function impact(r, kind, side, loss) {
   r.speed *= 1 - loss;
   r.vx = side * 5 + r.vx * 0.25;
   if (!r.events) return; // Bots share contact response but not player feedback.
+  r.stats.impacts++;
   r.hitKind = kind;
   r.shock = 1;
   r.rollV += side * 1.6;
@@ -118,6 +120,14 @@ function contact(a, o, z, width, depth, length) {
   const pinched = side * o.x + width > bound;
   const bumper =
     (forward < lateral && lateral > 0.5) || (pinched && forward < 0.3);
+  if (bumper && z < 0) {
+    // A follower catching the taxi from behind must queue, without an
+    // off-screen steering kick or an impact on the leading driver's record.
+    o.d -= forward;
+    if (o.speed != null) o.speed = Math.min(o.speed, a.speed);
+    else o.v = Math.min(o.v, a.speed);
+    return;
+  }
   if (!a.contacts.has(o)) {
     impact(
       a,
@@ -128,15 +138,9 @@ function contact(a, o, z, width, depth, length) {
     a.contacts.add(o);
   }
   if (bumper) {
-    if (z > 0) {
-      a.d -= forward;
-      a.speed = Math.min(a.speed, o.v ?? o.speed);
-      a.following = true;
-    } else {
-      o.d -= forward;
-      if (o.speed != null) o.speed = Math.min(o.speed, a.speed);
-      else o.v = Math.min(o.v, a.speed);
-    }
+    a.d -= forward;
+    a.speed = Math.min(a.speed, o.v ?? o.speed);
+    a.following = true;
     return;
   }
   // The corners of the bumpers are bevelled. A glancing hit slides the
@@ -169,6 +173,7 @@ function pass(r, o, z, width, depth) {
   } else if (z < -depth && o.passing === "close") {
     o.passing = false;
     r.charge = Math.min(1, r.charge + 0.1);
+    r.stats.passes++;
     r.near = 0.7;
     r.events.push("near");
   }
@@ -194,6 +199,7 @@ function encounters(a, r) {
       o.cool = 2;
       if (a === r) {
         r.charge = Math.min(1, r.charge + 0.38);
+        r.stats.pickups++;
         r.glow = 0.5;
         r.events.push("charge");
       } else a.charge = 1.05;

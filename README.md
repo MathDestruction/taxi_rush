@@ -79,7 +79,7 @@ These cinematic angles show vehicle details. Pull back for playable steering.
 
 One lap typically takes 60–90 seconds. The course compresses Salt River, Woodstock, the Foreshore, the harbour, Sea Point and the Civic Centre into a fictional circuit. The top display shows the district and distance left. Follow the minimap, line up for the automatic jump and cross the chequered line.
 
-Pause with the button or Escape. Resume or restart from the pause screen. Retries use the same starting conditions. The results screen keeps your fastest time until you reload the page.
+Pause with the button or Escape. Resume or restart from the pause screen. Retries use the same starting conditions. The results show your time, pickups, close passes and impacts. Your fastest time stays visible until you reload the page.
 
 The scenery and vehicles are simple geometry. Race position counts only the two computer taxis and the player. Timing, impacts and steering are still being tuned. Run `npm run build` for the production bundle.
 

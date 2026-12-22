@@ -106,7 +106,7 @@ test("a clean close pass rewards once while a scrape earns nothing", () => {
   }
 });
 
-test("rear contact from faster traffic does not take speed from the player", () => {
+test("a follower slows down without an unseen rear hit on the player", () => {
   const r = emptyRoad();
   r.rivals = [];
   r.speed = 12;
@@ -114,6 +114,10 @@ test("rear contact from faster traffic does not take speed from the player", () 
   update(r, 0, false);
   assert(r.speed >= 12);
   assert(r.d - r.objects[0].d >= 4.19);
+  assert(r.objects[0].v <= r.speed);
+  assert.equal(r.stats.impacts, 0);
+  assert.equal(r.vx, 0);
+  assert.deepEqual(r.events, []);
 });
 
 test("parking on a pothole or charge never retriggers it", () => {
@@ -147,4 +151,24 @@ test("taxis passing above one another can only collide at overlapping heights", 
   for (let i = 0; i < 77; i++) update(r, -1, true);
   assert(!r.hit);
   assert(bot.air && bot.lift > 0);
+});
+
+test("run totals survive feedback consumption and reset on retry", () => {
+  const r = emptyRoad();
+  r.rivals = [];
+  r.objects.push(
+    { type: "charge", x: 0, d: 2, v: 0, cool: 0 },
+    { type: "car", x: -2.45, d: 7, v: 12, cool: 0 },
+    { type: "hole", x: 0, d: 40, v: 0, cool: 0 },
+  );
+  for (let i = 0; i < 300; i++) {
+    update(r, 0, false);
+    r.events.length = 0;
+  }
+  assert.deepEqual(r.stats, { pickups: 1, passes: 1, impacts: 1 });
+  assert.deepEqual(createRace(1400).stats, {
+    pickups: 0,
+    passes: 0,
+    impacts: 0,
+  });
 });

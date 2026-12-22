@@ -443,3 +443,29 @@ p {
     margin-block: 5px 10px;
   }
 }
+#stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0;
+  text-align: center;
+}
+#stats dt {
+  color: var(--sky);
+  font:
+    600 12px Arial,
+    sans-serif;
+}
+#stats dd {
+  margin: 4px 0 0;
+  font-size: 23px;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+@media (max-height: 360px) {
+  #stats {
+    margin: 8px 0;
+  }
+}

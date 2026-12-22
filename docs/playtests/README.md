@@ -2,7 +2,7 @@
 
 [Play the prototype](https://taxi-rush-beryl.vercel.app/) · [Return to the project](../../README.md)
 
-Drive the white minibus ahead of the gold and violet rivals. The 2.16 km loop compresses six areas of Cape Town. It is a fictional route for testing controls, obstacles and sightlines. Every scene uses placeholder geometry. These screenshots come from the playable Three.js build in Chromium at 844 × 390.
+Drive the white minibus ahead of the gold and violet rivals. The 2.16 km loop compresses six areas of Cape Town. It is a fictional route for testing controls, obstacles and sightlines. Every scene uses placeholder geometry. The screenshots show the playable Three.js build in Chromium at 844 × 390 or 390 × 844.
 
 ## A lap on a phone
 
@@ -35,6 +35,16 @@ At the harbour, aim toward the cones on the left, then steer away. The first int
 
 The thresholds scale with screen size. A stationary thumb in the lower third never applies the brake by itself. Both pedals support a second thumb. Brake takes priority if both are pressed. Pause or switch apps to clear all inputs. Restart from the pause screen to repeat the opening without waiting for the finish.
 
+## Handling and camera checks
+
+On a straight at 29 m/s, a 60 px drag in a 390 px viewport selected a line 2.79 m away. With the revised steering the taxi moved 0.98 m in the first 200 ms, overshot the target by 6 cm and stayed within 10 cm of the chosen line after 0.53 s. The steering test also holds a steady bend with five pixels of simulated thumb movement in either direction.
+
+In portrait, the camera turns partly toward the taxi and widens the field of view. The framing tests project the van's corners near both kerbs and during turns. They also check that the centre of the road stays in frame 35 m ahead. Verify obstacle visibility with your own thumbs on screen.
+
+<img src="portrait-woodstock.png" alt="Portrait view of a taxi boosting towards roadworks with another minibus and courier ahead" width="260">
+
+The finish screen reports place, time, pickups, close passes and impacts. Timing records last until you reload. Retry to compare different lines through the same traffic. A visit to another app pauses the race. If the browser temporarily drops WebGL, the game waits for the 3D view to recover before it enables Resume.
+
 ## What to report
 
 Send the phone model, orientation, district and approximate distance remaining. For handling, describe the thumb movement and what the taxi did. For traffic, note whether you could see the warning and an escape route soon enough. For the flyover, note when you first saw the landing.
@@ -52,5 +62,7 @@ The same scripted input was sampled at 27 points through each version in Chromiu
 | Geometries after warmup and 12 restarts | 42 → 42 | 22 → 22 |
 
 The expanded circuit kept the canvas at the requested size when rotating from 844 × 390 to 375 × 812 and back. The checks found no uncaught errors, lost contexts or shader errors. SwiftShader logged GPU readback stalls, so these results describe rendering workload only.
+
+Chromium touch tests covered a 39 px downward drift, a 60 px brake pull in landscape, release, boost, two-thumb steering, cancellation, pause and rotation to portrait. The layout checks covered 18 viewport sizes. A separate forced WebGL interruption paused the timer and required a deliberate resume after recovery.
 
 Run `npm test` for the simulation and gesture checks, then `npm run build` to create the production bundle. The [WebDev 3D skills](https://github.com/MathDestruction/webdev-3d-skills) guided the separation of controls and rendering, geometry reuse, and WebGL checks. Desktop emulation cannot establish real phone frame rates or how the controls feel on a physical touchscreen.

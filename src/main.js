@@ -32,20 +32,31 @@ function overlay(next) {
   $("hud").hidden = true;
   $("overlay").hidden = false;
   const paused = next === "paused";
-  $("title").textContent = paused
-    ? "Paused"
-    : race.rank === 1
-      ? "You win!"
-      : "Finish";
-  if (!paused) bestTime = Math.min(bestTime, race.time);
-  $("goal").textContent = paused
-    ? `${districtAt(race.d / length).name} · ${Math.ceil(length - race.d)} m to go`
-    : `Best this session  ${clock(bestTime)}`;
-  $("help").textContent = `Place ${race.rank} / 3  ·  ${clock(race.time)}`;
+  $("stats").hidden = paused;
+  $("help").hidden = !paused;
+  if (paused) {
+    $("title").textContent = "Paused";
+    $("goal").textContent =
+      `${districtAt(race.d / length).name} · ${Math.ceil(length - race.d)} m to go`;
+    $("help").textContent = `Place ${race.rank} / 3  ·  ${clock(race.time)}`;
+  } else {
+    bestTime = Math.min(bestTime, race.time);
+    $("title").textContent = ["You win!", "2nd place", "3rd place"][
+      race.rank - 1
+    ];
+    const best =
+      clock(bestTime) === clock(race.time)
+        ? "Best this session"
+        : "Best " + clock(bestTime);
+    $("goal").textContent = `${clock(race.time)} · ${best}`;
+    for (const [id, total] of Object.entries(race.stats))
+      $(id).textContent = total;
+  }
   $("restart").hidden = !paused;
   $("start").textContent = paused ? "Resume" : "Race again";
 }
 function start(restart = false) {
+  if ($("start").disabled) return;
   if (sound) enable();
   if (mode !== "paused" || restart) race = createRace(length, curvature);
   mode = "drive";
@@ -59,6 +70,24 @@ function start(restart = false) {
 $("start").onclick = () => start();
 $("restart").onclick = () => start(true);
 $("pause").onclick = () => overlay("paused");
+// Mobile browsers may reclaim the WebGL context while another app is open.
+// Resume only on a deliberate input after Three has restored the scene.
+canvas.addEventListener("webglcontextlost", (event) => {
+  event.preventDefault();
+  if (mode === "drive") overlay("paused");
+  $("start").disabled = $("restart").disabled = true;
+  $("start").textContent = "Restoring view…";
+});
+canvas.addEventListener("webglcontextrestored", () => {
+  draw(race);
+  $("start").disabled = $("restart").disabled = false;
+  $("start").textContent =
+    mode === "menu"
+      ? "Start race"
+      : mode === "paused"
+        ? "Resume"
+        : "Race again";
+});
 addEventListener("blur", () => {
   if (mode === "drive") overlay("paused");
 });

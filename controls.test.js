@@ -164,3 +164,20 @@ test("only quick swipes still engaged on release leave a pulse", () => {
     assert.equal(endDrag(undo, 3), null);
   }
 });
+
+test("a held line settles without repeatedly correcting on a constant bend", () => {
+  const r = createRace(2000, () => 0.009);
+  r.objects = [];
+  r.rivals = [];
+  r.speed = 29;
+  const drag = beginDrag(180, 400, 0, 0, 390, 844);
+  for (let i = 0; i < 4 / step; i++) {
+    const shift = i % 2 === 0 ? 5 : -5;
+    moveDrag(drag, 180 + shift, 400);
+    update(r, steeringAxis(drag, r.x, r.vx), false);
+    if (r.time > 2) {
+      assert(Math.abs(r.x) < 0.12);
+      assert(Math.abs(r.vx) < 0.001);
+    }
+  }
+});

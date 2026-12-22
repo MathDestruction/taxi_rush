@@ -1,3 +1,4 @@
+import { chase } from "./camera.js";
 import * as T from "three";
 import { bridge, gap, height, ramp } from "./course.js";
 import { frame, length, start } from "./track.js";
@@ -144,29 +145,6 @@ function drawTraffic(r) {
   });
 }
 
-function chase(r) {
-  const motion = reduced.matches ? 0 : 1;
-  const h = height(r.d - start);
-  const lift = Math.max(0, 1 - Math.abs(r.d - start - bridge / 2) / 58);
-  const behind =
-    (camera.aspect < 1 ? 15 : 11.7) + lift * 3 + motion * r.thrust * 0.6;
-  const eye = frame(r.d - behind, r.cameraX * 0.81).p;
-  const focus = frame(r.d + 12, r.x * 0.55 + r.vx * 0.09).p;
-  eye.y =
-    5.3 +
-    h +
-    lift * 5 +
-    r.lift * 0.5 +
-    motion * (r.bounce * 0.32 + r.shock * Math.sin(r.time * 64) * 0.15);
-  focus.y = 0.45 + h * 0.6 - lift * 2;
-  camera.position.copy(eye);
-  backdrop.position.set(eye.x, 0, eye.z);
-  camera.lookAt(focus);
-  camera.rotateZ(-r.roll * 0.12 * motion);
-  camera.fov = 55 + motion * (r.speed * 0.1 + r.thrust * 6 + lift * 3);
-  camera.updateProjectionMatrix();
-}
-
 export function draw(r) {
   drawTaxi(player, r, r);
   flash.visible = r.glow > 0;
@@ -183,6 +161,7 @@ export function draw(r) {
     else bot.shadow.visible = false;
   });
   drawTraffic(r);
-  chase(r);
+  chase(camera, r, reduced.matches);
+  backdrop.position.set(camera.position.x, 0, camera.position.z);
   renderer.render(scene, camera);
 }

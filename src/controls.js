@@ -1,4 +1,4 @@
-import { clamp, edge } from "./race.js";
+import { clamp, edge } from "./course.js";
 
 const deadband = 12; // CSS pixels
 const brakeRelease = 28;
@@ -47,7 +47,10 @@ export function moveDrag(drag, x, y) {
 export function steeringAxis(drag, carX, vx = 0) {
   // Ease off a little early to account for sideways momentum.
   const error = drag.target - (carX + vx * 0.06);
-  return Math.abs(error) < 0.08 ? 0 : clamp(error * 0.43, -1, 1);
+  // Ramp smoothly out of neutral. A hard step here keeps switching the
+  // steering on and off when a bend pushes against a stationary thumb.
+  const weight = clamp((Math.abs(error) - 0.045) / 0.065, 0, 1);
+  return weight === 0 ? 0 : clamp(error * 0.43 * weight, -1, 1);
 }
 
 export function readAction(drag, time) {
