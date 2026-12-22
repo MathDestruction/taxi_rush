@@ -1,6 +1,8 @@
 # Taxi Rush
 
-Get a minibus full of commuters to the Civic Centre before 08:00. Beat rival taxis through a compressed Cape Town morning rush.
+[Play Taxi Rush](https://taxi-rush-beryl.vercel.app/) · [Controls](#play-the-driving-prototype) · [Mobile playtest and screenshots](docs/playtests/README.md)
+
+Beat two rival taxis to the Civic Centre on a 2.16 km Cape Town circuit. This prototype uses simple shapes to test handling, traffic and camera movement. The modelling studies below describe the intended art direction.
 
 [Six modelling references and low-poly guide](docs/concepts/README.md) · [Gameplay and camera review](docs/race-review.md) · [Driving and mobile test plan](docs/cape-town.md) · [Production roadmap](docs/production.md)
 
@@ -33,7 +35,7 @@ The cracked edge marks both pothole variants. Use cones to preview a narrowing r
 
 Foreshore is a district within Cape Town. The original direction signs are placeholders. Verify destinations and arrows against the approach before placing signs in the game.
 
-These are generated studies for a landscape phone screen. The instruments show sample values. The game is still in design.
+These are generated studies for a landscape phone screen. The instruments show sample values. The playable prototype uses a three-taxi field and an elapsed timer.
 
 ### Woodstock · Choose a gap
 
@@ -75,16 +77,18 @@ These cinematic angles show vehicle details. Pull back for playable steering.
 - **Brake** by pulling down 56–70 CSS pixels, depending on screen height, or holding Brake. A resting thumb near the bottom leaves your speed alone.
 - **Combine inputs** by continuing to steer during either swipe or by using the buttons with a second thumb. Flick for a burst or keep the swipe held for continuous input. On a keyboard use arrows or WASD, with Space as an extra boost key.
 
-Avoid potholes and traffic, and race two computer taxis to the finish. Pause with the button or Escape. One lap takes roughly 45–55 seconds. Follow the minimap through the bends, line up for the automatic flyover jump and cross the chequered line. Retry for the same starting conditions.
+One lap typically takes 60–90 seconds. The course compresses Salt River, Woodstock, the Foreshore, the harbour, Sea Point and the Civic Centre into a fictional circuit. The top display shows the district and distance left. Follow the minimap, line up for the automatic jump and cross the chequered line.
+
+Pause with the button or Escape. Resume or restart from the pause screen. Retries use the same starting conditions. The results screen keeps your fastest time until you reload the page.
 
 The scenery and vehicles are simple geometry. Race position counts only the two computer taxis and the player. Timing, impacts and steering are still being tuned. Run `npm run build` for the production bundle.
 
 ### Handling playtest
 
-Try a gentle correction through a bend, then reverse direction quickly. Compare a glancing side impact with following a bus too closely. Steer around slower traffic to regain speed. Rivals can take pickups before you do.
+Try a gentle correction through a bend, then reverse direction quickly. Compare a glancing side impact with following a bus too closely. Steer around slower traffic to regain speed. Passing close without touching the other vehicle earns up to 10% of a full boost gauge once your taxi is clear. Rivals can take pickups before you do. Look for blinking indicators on couriers, bright brake lights on hatchbacks and yellow chevrons pointing to the open road at construction zones.
 
 The flyover launches automatically with a minimum takeoff speed so the gap is always reachable. Boost before the lip for a higher, shorter flight. Steering authority is reduced in midair.
 
 Toggle sound and vibration together on the start or pause screen. Vibration depends on browser support. System reduced motion disables the camera shake, bank, boost zoom and speed streaks.
 
-Run `node --test` to check the touch controls and driving simulation.
+Run `npm test` to check touch controls, course layout, traffic, collisions and vehicle models.

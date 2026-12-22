@@ -1,6 +1,8 @@
 import { enable, feedback, quiet } from "./feedback.js";
 import "./style.css";
-import { canvas, draw, length, curvature } from "./world.js";
+import { canvas, draw } from "./world.js";
+import { length, curvature } from "./track.js";
+import { districtAt } from "./course.js";
 import { createRace, step, update } from "./race.js";
 import { drivingInput } from "./input.js";
 import { hud, clock } from "./hud.js";
@@ -8,6 +10,8 @@ import { hud, clock } from "./hud.js";
 const $ = (id) => document.getElementById(id);
 $("app").prepend(canvas);
 let race = createRace(length, curvature);
+let bestTime = Infinity;
+$("location").textContent = `Cape Town · ${(length / 1000).toFixed(2)} km`;
 let mode = "menu",
   sound = true,
   acc = 0,
@@ -33,18 +37,17 @@ function overlay(next) {
     : race.rank === 1
       ? "You win!"
       : "Finish";
-  $("help").textContent = paused
-    ? "Place " +
-      race.rank +
-      " / 3  ·  " +
-      Math.round(length - race.d) +
-      " m to go"
-    : "Place " + race.rank + " / 3  ·  " + clock(race.time);
+  if (!paused) bestTime = Math.min(bestTime, race.time);
+  $("goal").textContent = paused
+    ? `${districtAt(race.d / length).name} · ${Math.ceil(length - race.d)} m to go`
+    : `Best this session  ${clock(bestTime)}`;
+  $("help").textContent = `Place ${race.rank} / 3  ·  ${clock(race.time)}`;
+  $("restart").hidden = !paused;
   $("start").textContent = paused ? "Resume" : "Race again";
 }
-function start() {
+function start(restart = false) {
   if (sound) enable();
-  if (mode !== "paused") race = createRace(length, curvature);
+  if (mode !== "paused" || restart) race = createRace(length, curvature);
   mode = "drive";
   controls.clear();
   acc = 0;
@@ -53,7 +56,8 @@ function start() {
   $("hud").hidden = false;
   hud(race);
 }
-$("start").onclick = start;
+$("start").onclick = () => start();
+$("restart").onclick = () => start(true);
 $("pause").onclick = () => overlay("paused");
 addEventListener("blur", () => {
   if (mode === "drive") overlay("paused");

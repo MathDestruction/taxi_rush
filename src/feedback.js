@@ -23,6 +23,8 @@ const cues = {
   hole: [94, 34, 0.18, 40],
   land: [83, 36, 0.23, 35],
   jump: [310, 520, 0.23, 0],
+  barrier: [138, 38, 0.18, 45],
+  near: [390, 740, 0.12, 8],
 };
 export function feedback(r, enabled) {
   const events = r.events.splice(0);

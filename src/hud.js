@@ -1,5 +1,12 @@
-import { point, length } from "./world.js";
+import { point, length } from "./track.js";
 
+import { districtAt } from "./course.js";
+const impacts = {
+  hole: "Pothole!",
+  barrier: "Barrier!",
+  scrape: "Scrape",
+  crash: "Bump!",
+};
 const $ = (id) => document.getElementById(id);
 const map = $("map").getContext("2d");
 const route = new Path2D();
@@ -61,13 +68,34 @@ export function clock(time) {
 export function hud(r) {
   label("place", String(r.rank));
   label("clock", clock(r.time));
+  label("district", districtAt(r.d / length).name);
+  const metres = Math.max(0, length - r.d);
+  label(
+    "remaining",
+    metres >= 1000
+      ? (metres / 1000).toFixed(2) + " km"
+      : Math.ceil(metres) + " m",
+  );
+  $("progress").style.transform = "scaleX(" + (r.d / length).toFixed(3) + ")";
   label("velocity", String(Math.round(r.speed * 3.6)));
   label(
     "action",
     r.braking ? "Braking" : r.active ? "Boosting" : r.empty ? "Empty" : "",
   );
-  label("cue", r.hit ? "Bump!" : r.glow ? "+ Charge" : "");
+  label(
+    "cue",
+    r.hit
+      ? impacts[r.hitKind]
+      : r.blocked > 1
+        ? "Steer around"
+        : r.near
+          ? "Close pass +10%"
+          : r.glow
+            ? "+ Charge"
+            : "",
+  );
   const states = $("hud").classList;
+  states.toggle("hit", !!r.hit);
   states.toggle("impact", r.shock > 0.55);
   states.toggle("braking", r.braking);
   states.toggle("fast", r.active);

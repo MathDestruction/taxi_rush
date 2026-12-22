@@ -70,3 +70,81 @@ test("race finishes and stops advancing", () => {
   update(r, 1, true);
   assert.equal(r.time, time);
 });
+
+test("a roadworks barrier pushes inward and penalises sustained contact once", () => {
+  const r = emptyRoad();
+  r.rivals = [];
+  r.x = 5.7;
+  r.d = r.length * 0.245 - 1;
+  for (let i = 0; i < 240; i++) update(r, 1, false);
+  assert(r.x <= 1.401);
+  assert.deepEqual(r.events, ["barrier"]);
+  for (let i = 0; i < 180; i++) update(r, -0.4, false);
+  assert(r.x < 0 && r.speed > 28);
+});
+
+test("holding brake at rest cannot slide a taxi sideways", () => {
+  const r = emptyRoad();
+  r.speed = 0;
+  for (let i = 0; i < 120; i++) update(r, 1, false, true);
+  assert.equal(r.d, 0);
+  assert.equal(r.x, 0);
+});
+
+test("a clean close pass rewards once while a scrape earns nothing", () => {
+  for (const [x, clean] of [
+    [2.47, true],
+    [2.05, false],
+    [4, false],
+  ]) {
+    const r = emptyRoad();
+    r.rivals = [];
+    r.objects.push({ type: "car", d: 10, x, v: 14, cool: 0 });
+    for (let i = 0; i < 250; i++) update(r, 0, false);
+    assert.equal(r.charge > 0.65, clean);
+    assert.equal(r.events.filter((e) => e === "near").length, clean ? 1 : 0);
+  }
+});
+
+test("rear contact from faster traffic does not take speed from the player", () => {
+  const r = emptyRoad();
+  r.rivals = [];
+  r.speed = 12;
+  r.objects.push({ type: "car", x: 0, d: -4.21, v: 18, cool: 0 });
+  update(r, 0, false);
+  assert(r.speed >= 12);
+  assert(r.d - r.objects[0].d >= 4.19);
+});
+
+test("parking on a pothole or charge never retriggers it", () => {
+  for (const type of ["hole", "charge"]) {
+    const r = emptyRoad();
+    r.rivals = [];
+    r.speed = 0;
+    r.objects.push({ type, d: 0, x: 0, v: 0, cool: 0 });
+    for (let i = 0; i < 600; i++) update(r, 0, false, true);
+    assert.deepEqual(r.events, [type]);
+  }
+});
+
+test("the open flyover gap has no invisible side walls", () => {
+  const r = emptyRoad();
+  r.rivals = [];
+  r.d = r.length * 0.47 + ramp - 0.1;
+  r.x = 4;
+  for (let i = 0; i < 170; i++) update(r, 1, false);
+  assert.deepEqual(r.events, ["jump", "land"]);
+  assert.equal(r.speed, 29);
+});
+
+test("taxis passing above one another can only collide at overlapping heights", () => {
+  const r = emptyRoad();
+  r.rivals.length = 1;
+  r.d = r.length * 0.47 + ramp - 0.1;
+  r.speed = 37.5;
+  const bot = r.rivals[0];
+  Object.assign(bot, { d: r.d + 11.75, x: 0, target: 0, speed: 26 });
+  for (let i = 0; i < 77; i++) update(r, -1, true);
+  assert(!r.hit);
+  assert(bot.air && bot.lift > 0);
+});

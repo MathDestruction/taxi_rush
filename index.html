@@ -15,6 +15,10 @@
       <div id="hud" hidden>
         <div id="wind"></div>
         <div class="dial" id="rank"><b id="place"></b><small> / 3</small></div>
+        <div class="dial" id="leg">
+          <span id="district"></span><span id="remaining"></span>
+          <i id="progress"></i>
+        </div>
         <div id="top-right">
           <time class="dial" id="clock"></time>
           <button class="dial" id="pause" aria-label="Pause race"></button>
@@ -51,10 +55,12 @@
         <section aria-labelledby="title">
           <div id="location">Cape Town</div>
           <h1 id="title">Taxi Rush</h1>
+          <div id="goal">Beat two taxis to the Civic Centre.</div>
           <p id="help">
             Drag sideways to steer.<br />Swipe up to boost. Pull down to brake.
           </p>
           <button id="start">Start race</button>
+          <button id="restart" hidden>Restart race</button>
           <button id="audio" aria-pressed="true">Sound + vibration on</button>
         </section>
       </div>

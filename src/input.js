@@ -1,3 +1,4 @@
+import { limit } from "./course.js";
 import {
   beginDrag,
   moveDrag,
@@ -89,6 +90,14 @@ export function drivingInput(canvas, currentRace) {
   }
 
   function read(race) {
+    // Discard unreachable travel when the shoulder narrows. The first
+    // intentional reversal should take the driver away from the barrier.
+    if (drag) {
+      const side = Math.sign(drag.target);
+      drag.target =
+        side *
+        Math.min(Math.abs(drag.target), limit(race.d, side, race.length));
+    }
     const axis = drag
       ? steeringAxis(drag, race.x, race.vx)
       : Number(keys.has("KeyD") || keys.has("ArrowRight")) -

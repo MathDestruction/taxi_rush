@@ -1,6 +1,6 @@
 # Taxi Rush · The morning shift
 
-First design proposal for mobile review. No game code yet.
+Original design proposal for mobile review. See the [current driving prototype](../README.md#play-the-driving-prototype) and [handling playtest](playtests/README.md) for what is playable now.
 
 ## What we know
 

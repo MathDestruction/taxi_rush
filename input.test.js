@@ -1,9 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { works, limit } from "./src/course.js";
 import { drivingInput } from "./src/input.js";
 
 function setup() {
-  const race = { x: 0, vx: 0, time: 0 };
+  const race = { x: 0, vx: 0, time: 0, d: 0, length: 2155 };
   const keys = {};
   const buttons = { boost: {}, brake: {} };
   const canvas = {
@@ -92,4 +93,18 @@ test("Space respects focused buttons and held keys cannot reactivate after pause
   clear();
   keys.keydown({ code: "Space", repeat: true });
   assert(!read().boost);
+});
+
+test("a reversal steers away from every narrowing barrier immediately", () => {
+  for (const { at, side } of works) {
+    const { race, read, pointer } = setup();
+    pointer("road", "pointerdown");
+    pointer("road", "pointermove", 200 + side * 145);
+    assert.equal(read().axis, side);
+    race.d = at * race.length + 40;
+    race.x = side * limit(race.d, side, race.length);
+    assert.equal(read().axis, 0);
+    pointer("road", "pointermove", 200 + side * 110);
+    assert(read().axis * side < 0);
+  }
 });
