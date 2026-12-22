@@ -28,6 +28,22 @@ The camera follows the route while allowing the vehicle to move either side of c
 
 **For the minibus** start with a slightly elevated rear view. A high square roof can hide the next hazard. Test with a pothole directly beyond the roof and raise the camera until there is time to react. Let the body rock on its suspension while the camera follows the road tangent ahead. On the jump, widen the view gently and keep the landing visible. Let the suspension absorb touchdown.
 
+### Portrait camera review
+
+The four phone screenshots give a separate framing reference for portrait. The play area runs from about y = 43 to 1169 in each 576 × 1280 capture. The estimates below exclude the phone bars, exhaust and pickup effects.
+
+| Reference moment | Approximate vehicle width | Roof and wheels as a share of play area height |
+| --- | ---: | --- |
+| Launch at 15 km/h | 58% | 50% to about 89%, partly behind controls |
+| Cruising at 102 km/h | 52% | 48% to 83% |
+| Boost at 135 km/h | 45% | 47% to 77% |
+
+At 123 km/h the vehicle leans to the left under boost. Its rear stays sharp while nearby scenery streaks outward. The roof remains near the middle of the screen as the wheels rise. The images suggest a wider field of view, a camera pullback or a combination. Still frames cannot establish the lens settings or transition timing.
+
+For the next camera test, compare the same stretch of road at cruise and under boost. Lower the view to show more rear glass and less roof. Keep enough space to spot a pothole beyond the taller minibus and keep the taxi visible at both kerbs. Let the taxi move across the frame while the horizon stays steady. Test peripheral blur with a clear central driving area, sharp instruments and a reduced-motion alternative. Preserve the existing inputs and the view of the landing.
+
+Save drifting particles, pickup sparkles, longer tapered exhaust trails and impact debris for a later effects pass.
+
 ### Big shapes first, local details second
 
 The look is consistent with stylised 3D. Buildings have deep awnings, stacked bands of windows and large flat colour areas. Trees use clustered masses with faceted highlights. Wheels, windows, plates and lamps read as simple graphic shapes. Dark contact shadows anchor the vehicles. Soft warm haze reduces detail in the distance. Thin bright road dashes and alternating kerb blocks stream past at different rates, making depth visible even in a still.
