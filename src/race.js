@@ -75,7 +75,7 @@ export function createRace(length, curvature = () => 0) {
     done: false,
   };
 }
-const edge = 6.8;
+export const edge = 6.8;
 const relative = (a, b, length) =>
   ((a - b + 1.5 * length) % length) - length / 2;
 const widths = { car: 2.15, bus: 2.15, bike: 1.55, hole: 1.65, charge: 1.8 };
@@ -194,6 +194,7 @@ export function update(r, axis, boost, brake = false) {
   const curve = r.curvature(r.d);
   const bend = clamp((curve * r.speed * r.speed) / 25, -1, 1);
   r.braking = brake && !r.air;
+  r.empty = boost && !brake && r.charge <= 0;
   const active = boost && !brake && r.charge > 0;
   if (active && !r.active) r.events.push("boost");
   r.active = active;

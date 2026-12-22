@@ -68,7 +68,14 @@ These cinematic angles show vehicle details. Pull back for playable steering.
 
 ## Play the driving prototype
 
-Run `npm ci` and `npm run dev`, then open the local address Vite prints. The landscape prototype uses placeholder vehicles and scenery. Drag sideways to steer. Swipe up for a short boost or down to brake. Keep the swipe held for continuous input, or press and hold the upper or lower third of the road. Drag sideways during either action. On a keyboard use arrows or WASD, with Space as an extra boost key. Collect green diamonds to refill charge, avoid potholes and traffic, and race two computer taxis to the finish. Pause with the button or Escape. One lap takes roughly 45–55 seconds. Follow the minimap through the bends, line up for the automatic flyover jump and cross the chequered line. Retry for the same starting conditions.
+[Play on Vercel](https://taxi-rush-beryl.vercel.app/) or run `npm ci` and `npm run dev` locally. The mobile prototype uses placeholder vehicles and scenery.
+
+- **Steer** by dragging sideways. The first 12 CSS pixels on starting or reversing a turn absorb thumb tremor. Move freely across the road.
+- **Boost** by swiping up, holding the upper third of the road or using the Boost button. The lime BOOSTING label stays above your speed while charge is being spent. Collect lightning rings to refill.
+- **Brake** by pulling down 56–70 CSS pixels, depending on screen height, or holding Brake. A resting thumb near the bottom leaves your speed alone.
+- **Combine inputs** by continuing to steer during either swipe or by using the buttons with a second thumb. Flick for a burst or keep the swipe held for continuous input. On a keyboard use arrows or WASD, with Space as an extra boost key.
+
+Avoid potholes and traffic, and race two computer taxis to the finish. Pause with the button or Escape. One lap takes roughly 45–55 seconds. Follow the minimap through the bends, line up for the automatic flyover jump and cross the chequered line. Retry for the same starting conditions.
 
 The scenery and vehicles are simple geometry. Race position counts only the two computer taxis and the player. Timing, impacts and steering are still being tuned. Run `npm run build` for the production bundle.
 
@@ -80,4 +87,4 @@ The flyover launches automatically with a minimum takeoff speed so the gap is al
 
 Toggle sound and vibration together on the start or pause screen. Vibration depends on browser support. System reduced motion disables the camera shake, bank, boost zoom and speed streaks.
 
-Run `node --test race.test.js` to check the driving simulation.
+Run `node --test` to check the touch controls and driving simulation.

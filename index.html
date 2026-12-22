@@ -1,1 +1,64 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#092f39"><title>Taxi Rush — Driving Prototype</title></head><body><div id="app"></div><script type="module" src="/src/main.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#10243c" />
+    <link rel="icon" href="data:," />
+    <title>Taxi Rush — Cape Town</title>
+  </head>
+  <body>
+    <main id="app">
+      <div id="hud" hidden>
+        <div id="wind"></div>
+        <div class="dial" id="rank"><b id="place"></b><small> / 3</small></div>
+        <div id="top-right">
+          <time class="dial" id="clock"></time>
+          <button class="dial" id="pause" aria-label="Pause race"></button>
+        </div>
+        <canvas
+          class="dial"
+          id="map"
+          width="240"
+          height="170"
+          aria-label="Course map"
+        ></canvas>
+        <div class="dial" id="speed">
+          <div id="action"></div>
+          <b id="velocity"></b><small>km/h</small>
+        </div>
+        <div id="pedals">
+          <button class="dial" id="brake" aria-label="Hold to brake">
+            <svg viewBox="0 0 28 16" aria-hidden="true">
+              <path d="M2 2l12 10L26 2" />
+            </svg>
+            Brake
+          </button>
+          <button class="dial" id="boost" aria-label="Hold to boost">
+            <svg viewBox="0 0 16 24" aria-hidden="true">
+              <path d="M12 0 0 14H7L4 24 16 10H9Z" />
+            </svg>
+            Boost
+            <span id="gauge"><i id="fill"></i></span>
+          </button>
+          <div id="cue"></div>
+        </div>
+      </div>
+      <div id="overlay">
+        <section aria-labelledby="title">
+          <div id="location">Cape Town</div>
+          <h1 id="title">Taxi Rush</h1>
+          <p id="help">
+            Drag sideways to steer.<br />Swipe up to boost. Pull down to brake.
+          </p>
+          <button id="start">Start race</button>
+          <button id="audio" aria-pressed="true">Sound + vibration on</button>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

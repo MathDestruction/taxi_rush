@@ -46,10 +46,11 @@ const scene = new T.Scene(),
 const renderer = new T.WebGLRenderer({ antialias: true });
 export const canvas = renderer.domElement;
 function resize() {
-  camera.aspect = innerWidth / innerHeight;
+  const { clientWidth: w, clientHeight: h } = document.documentElement;
+  camera.aspect = w / h;
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-  renderer.setSize(innerWidth, innerHeight);
+  renderer.setSize(w, h, false);
 }
 resize();
 addEventListener("resize", resize);
@@ -358,11 +359,11 @@ export function draw(r) {
   const motion = reduced.matches ? 0 : 1;
   const lift = Math.max(0, 1 - Math.abs(d - start - 48) / 54);
   const behind =
-    (camera.aspect < 1 ? 14 : 10) + lift * 3 + motion * r.thrust * 0.6;
+    (camera.aspect < 1 ? 15 : 11.7) + lift * 3 + motion * r.thrust * 0.6;
   const eye = frame(d - behind, r.cameraX * 0.81).p;
-  const focus = frame(d + 15, r.x * 0.55 + r.vx * 0.09).p;
+  const focus = frame(d + 12, r.x * 0.55 + r.vx * 0.09).p;
   eye.y =
-    4.6 +
+    5.3 +
     h +
     lift * 5 +
     r.lift * 0.5 +

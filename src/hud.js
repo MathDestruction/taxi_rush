@@ -1,0 +1,77 @@
+import { point, length } from "./world.js";
+
+const $ = (id) => document.getElementById(id);
+const map = $("map").getContext("2d");
+const route = new Path2D();
+// Fit any closed circuit without stretching its bends or clipping the markers.
+const samples = Array.from({ length: 320 }, (_, i) =>
+  point((i * length) / 320),
+);
+function bounds(axis) {
+  const values = samples.map((p) => p[axis]);
+  const min = Math.min(...values),
+    max = Math.max(...values);
+  return { centre: (max + min) / 2, range: max - min };
+}
+const x = bounds("x"),
+  z = bounds("z");
+const scale = Math.min(206 / x.range, 136 / z.range);
+function coords(p) {
+  return [120 + (p.x - x.centre) * scale, 85 + (p.z - z.centre) * scale];
+}
+for (const p of samples) route.lineTo(...coords(p));
+route.closePath();
+
+let lastMapTime = -1;
+function drawMap(r) {
+  if (r.time >= lastMapTime && r.time - lastMapTime < 1 / 20) return;
+  lastMapTime = r.time;
+  map.clearRect(0, 0, 240, 170);
+  map.strokeStyle = "#fff5d8";
+  map.lineWidth = 7;
+  map.stroke(route);
+  for (const a of [...r.rivals, r]) {
+    map.fillStyle = a === r ? "#d6ff39" : a.side > 0 ? "#bb98ff" : "#ffb20a";
+    map.beginPath();
+    map.arc(
+      ...coords(point(Math.min(length, a.d))),
+      a === r ? 11 : 9,
+      0,
+      2 * Math.PI,
+    );
+    map.fill();
+    map.lineWidth = 3;
+    map.strokeStyle = "#10243c";
+    map.stroke();
+  }
+}
+
+function label(id, value) {
+  const node = $(id);
+  if (node.textContent !== value) node.textContent = value;
+}
+export function clock(time) {
+  const tenths = Math.floor(time * 10);
+  return (
+    Math.floor(tenths / 600) +
+    ":" +
+    ((tenths % 600) / 10).toFixed(1).padStart(4, "0")
+  );
+}
+export function hud(r) {
+  label("place", String(r.rank));
+  label("clock", clock(r.time));
+  label("velocity", String(Math.round(r.speed * 3.6)));
+  label(
+    "action",
+    r.braking ? "Braking" : r.active ? "Boosting" : r.empty ? "Empty" : "",
+  );
+  label("cue", r.hit ? "Bump!" : r.glow ? "+ Charge" : "");
+  const states = $("hud").classList;
+  states.toggle("impact", r.shock > 0.55);
+  states.toggle("braking", r.braking);
+  states.toggle("fast", r.active);
+  states.toggle("empty", r.charge <= 0);
+  $("fill").style.transform = "scaleX(" + r.charge.toFixed(3) + ")";
+  drawMap(r);
+}
