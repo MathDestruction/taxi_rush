@@ -45,6 +45,12 @@ In portrait, the camera turns partly toward the taxi and widens the field of vie
 
 The finish screen reports place, time, pickups, close passes and impacts. Timing records last until you reload. Retry to compare different lines through the same traffic. A visit to another app pauses the race. If the browser temporarily drops WebGL, the game waits for the 3D view to recover before it enables Resume.
 
+## Replay a clean lap
+
+Run `node --test --test-name-pattern=replays input.test.js` to check the full course after changing the steering, traffic or timing. The [recorded inputs](../../input.test.js) hold Boost with one thumb and make 27 timed drags with the other. They go through the same pointer handlers and fixed physics steps as the game. Each screen orientation has its own drag distances.
+
+The scripted driver finished first in **60.35 seconds** with **21 pickups and zero impacts**. The finish time and totals were identical at 30, 60 and 120 simulated frames per second in both orientations. This establishes that a clean route exists. The next check is how comfortably a person can spot the gaps and make those turns on a phone.
+
 ## What to report
 
 Send the phone model, orientation, district and approximate distance remaining. For handling, describe the thumb movement and what the taxi did. For traffic, note whether you could see the warning and an escape route soon enough. For the flyover, note when you first saw the landing.

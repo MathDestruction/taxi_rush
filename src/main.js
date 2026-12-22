@@ -3,7 +3,7 @@ import "./style.css";
 import { canvas, draw } from "./world.js";
 import { length, curvature } from "./track.js";
 import { districtAt } from "./course.js";
-import { createRace, step, update } from "./race.js";
+import { advanceFrame, createRace } from "./race.js";
 import { drivingInput } from "./input.js";
 import { hud, clock } from "./hud.js";
 
@@ -14,7 +14,6 @@ let bestTime = Infinity;
 $("location").textContent = `Cape Town · ${(length / 1000).toFixed(2)} km`;
 let mode = "menu",
   sound = true,
-  acc = 0,
   last = performance.now();
 const controls = drivingInput(canvas, () => (mode === "drive" ? race : null));
 
@@ -61,7 +60,7 @@ function start(restart = false) {
   if (mode !== "paused" || restart) race = createRace(length, curvature);
   mode = "drive";
   controls.clear();
-  acc = 0;
+  race.remainder = 0;
   last = performance.now();
   $("overlay").hidden = true;
   $("hud").hidden = false;
@@ -102,12 +101,7 @@ addEventListener("keydown", (e) => {
 });
 function loop(now) {
   if (mode === "drive") {
-    acc += Math.min(0.2, Math.max(0, (now - last) / 1000));
-    while (acc >= step) {
-      const { axis, boost, brake } = controls.read(race);
-      update(race, axis, boost, brake);
-      acc -= step;
-    }
+    advanceFrame(race, controls.read, (now - last) / 1000);
     feedback(race, sound);
     hud(race);
     draw(race);

@@ -43,6 +43,7 @@ export function createRace(length, curvature = () => 0) {
     lift: 0,
     steer: 0,
     time: 0,
+    remainder: 0,
     d: 0,
     x: 0,
     vx: 0,
@@ -228,6 +229,17 @@ function fly(r, length) {
   }
   const t = clamp(fromLip / gap, 0, 1);
   r.lift = r.air ? 4 * t * (1 - t) * (r.launch * 0.14 - 3) : 0;
+}
+
+// Sample steering on every fixed physics step, including when several
+// steps share one display frame. Discard long stalls on mobile.
+export function advanceFrame(r, read, seconds) {
+  r.remainder += clamp(seconds, 0, 0.2);
+  while (r.remainder >= step && !r.done) {
+    const { axis, boost, brake } = read(r);
+    update(r, axis, boost, brake);
+    r.remainder -= step;
+  }
 }
 
 export function update(r, axis, boost, brake = false) {
