@@ -1,3 +1,4 @@
+import { boostBlur } from "./boost.js";
 import { chase } from "./camera.js";
 import * as T from "three";
 import { bridge, gap, height, ramp } from "./course.js";
@@ -22,6 +23,7 @@ function createRenderer() {
   }
 }
 const renderer = createRenderer();
+const blur = renderer && boostBlur(renderer);
 export const canRender = Boolean(renderer);
 function resize() {
   const { clientWidth: w, clientHeight: h } = document.documentElement;
@@ -117,7 +119,8 @@ function drawTaxi(m, a, r) {
   shadow.rotation.set(slope(a.d), body.rotation.y, 0);
   for (const j of jets) {
     j.visible = a.active;
-    j.scale.z = 1.9 + (reduced.matches ? 0 : 0.42 * Math.sin(r.time * 50));
+    j.scale.z =
+      (own ? 2.85 : 1.9) + (reduced.matches ? 0 : 0.42 * Math.sin(r.time * 50));
   }
 }
 
@@ -177,4 +180,5 @@ export function draw(r) {
   chase(camera, r, reduced.matches);
   backdrop.position.set(camera.position.x, 0, camera.position.z);
   renderer.render(scene, camera);
+  if (!reduced.matches) blur(camera, player.body, r.thrust);
 }

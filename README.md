@@ -1,6 +1,6 @@
 # Taxi Rush
 
-[Play Taxi Rush](https://taxi-rush-beryl.vercel.app/) · [Watch 16 seconds of gameplay](https://taxi-rush-beryl.vercel.app/cape-town-playtest.mp4) · [Controls](#play-the-driving-prototype) · [Mobile playtest and screenshots](docs/playtests/README.md)
+[Play Taxi Rush](https://taxi-rush-beryl.vercel.app/) · [Compare cruise and boost](docs/playtests/README.md#camera-comparison) · [Controls](#play-the-driving-prototype) · [Mobile playtest and screenshots](docs/playtests/README.md)
 
 Beat two rival taxis to the Civic Centre on a 2.16 km Cape Town circuit. This prototype uses simple shapes to test handling, traffic and camera movement. The modelling studies below describe the intended art direction.
 
@@ -89,6 +89,6 @@ Try a gentle correction through a bend, then reverse direction quickly. Compare 
 
 The flyover launches automatically with a minimum takeoff speed so the gap is always reachable. Boost before the lip for a higher, shorter flight. Steering authority is reduced in midair.
 
-Toggle sound and vibration together on the start or pause screen. Vibration depends on browser support. System reduced motion disables the camera shake, bank, boost zoom and speed streaks.
+Toggle sound and vibration together on the start or pause screen. Vibration depends on browser support. System reduced motion disables the camera shake, bank, steering lag in the camera, boost zoom, peripheral blur and speed streaks.
 
 Run `npm test` to check touch controls, course layout, traffic, collisions and vehicle models.

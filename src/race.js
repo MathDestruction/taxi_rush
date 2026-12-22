@@ -307,7 +307,7 @@ export function update(r, axis, boost, brake = false) {
     14,
   );
   spring(r, "bounce", 0, 230, 14);
-  r.cameraX += (r.x - r.cameraX) * dt * 9;
+  r.cameraX += (r.x - r.cameraX) * dt * 5.5;
   r.rank = 1 + r.rivals.filter((b) => b.d > r.d).length;
   r.done = r.d >= r.length;
 }
