@@ -1,6 +1,6 @@
 # Taxi Rush
 
-[Play Taxi Rush](https://taxi-rush-beryl.vercel.app/) · [Traffic and fares](docs/playtests/README.md#traffic-and-fares) · [Compare cruise and boost](docs/playtests/README.md#camera-comparison) · [Controls](#play-the-driving-prototype)
+[Play Taxi Rush](https://taxi-rush-beryl.vercel.app/) · [Watch 18 seconds of gameplay](https://taxi-rush-beryl.vercel.app/cape-town-playtest.mp4?v=f13b259) · [Traffic and fares](docs/playtests/README.md#traffic-and-fares) · [Compare cruise and boost](docs/playtests/README.md#camera-comparison) · [Controls](#play-the-driving-prototype)
 
 Beat two rival taxis to the Civic Centre on a 2.16 km Cape Town circuit. This prototype uses simple shapes to test handling, traffic and camera movement. The modelling studies below describe the intended art direction.
 

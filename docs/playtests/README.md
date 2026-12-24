@@ -4,15 +4,17 @@
 
 Drive the white minibus ahead of the gold and violet rivals. The 2.16 km loop compresses six areas of Cape Town. It is a fictional route for testing controls, obstacles and sightlines. Every scene uses placeholder geometry. The screenshots show the playable Three.js build in Chromium at 844 × 390 or 390 × 844.
 
-[Watch the earlier 16-second gameplay clip](https://taxi-rush-beryl.vercel.app/cape-town-playtest.mp4) · [MP4 in the repo](../../public/cape-town-playtest.mp4)
+[Watch the 18-second gameplay clip](https://taxi-rush-beryl.vercel.app/cape-town-playtest.mp4?v=f13b259) · [MP4 in the repo](../../public/cape-town-playtest.mp4)
 
-This clip predates the lower camera. It cuts between three parts of one scripted lap. Watch the opening overtake, the narrowing road in Woodstock at 6 seconds and the approach to the Foreshore jump at 11 seconds. Chromium rendered the game at fixed intervals for the recording.
+The clip cuts between three parts of one scripted run of [build f13b259](https://github.com/MathDestruction/taxi_rush/commit/f13b259). Watch the hatchback spin at 3 seconds, the first fare at 7 seconds, the courier on the narrow section at 12 seconds and the Foreshore jump at 15 seconds. Chromium rendered the game at fixed intervals. The clip is silent and plays at 30 frames per second.
 
 If a browser cannot start WebGL 2, the menu shows a still of the starting grid and a **Watch gameplay** link. Try the game link in a standalone browser to drive. The video downloads only when opened.
 
 ## Traffic and fares
 
 This is the Phase 5 handling prototype. Check for **3 optional fares** on the start screen. The vehicle and street shapes are still placeholders. The camera, free steering, pedals and 2.16 km route are unchanged.
+
+![A hatchback spins away from the taxi, with a coral pothole warning and breakable cargo on the right](salt-river-traffic.png)
 
 | What to try | What to look for |
 | --- | --- |
@@ -24,6 +26,8 @@ This is the Phase 5 handling prototype. Check for **3 optional fares** on the st
 
 The three optional bays end around 274 m on the right in Salt River, 754 m on the left in Woodstock and 1,683 m on the right in Sea Point. Each bay is 24 m long. Try braking just before the first blue markings. Pause to check your fare count. Compare finishing time, fares, bolts, close passes and impacts after two runs.
 
+![Braking toward a blue pickup bay on the right. The commuter waves from the pavement beside a turquoise sign.](fare-bay.png)
+
 ### Racing the other taxis
 
 The gold and violet taxis have different cruising speeds. They accelerate to close a gap and ease off when they pull ahead. Both need lightning bolts for their fastest bursts. The top-left display gives your lead in metres when you are first, or the gap to the next place. **Done** means that rival has crossed the finish line.
@@ -33,9 +37,15 @@ Two scripted routes in [input.test.js](../../input.test.js) check that a clean w
 | Route | Time | Bolts | Close passes | Impacts |
 | --- | ---: | ---: | ---: | ---: |
 | Hold boost and skip the bays | 59.658 s | 22 | 0 | 0 |
-| Switch the second thumb to brake in each bay | 59.725 s | 21 | 1 | 0 |
+| Switch the second thumb to brake in each bay | 59.683 s | 21 | 0 | 0 |
 
-The first route replays at 30, 60 and 120 Hz in both orientations. The all-fares route uses a 30 Hz portrait recording. A separate [rival check](../../rivals.test.js) holds boost without steering and finishes third. The times describe specific inputs. The small difference between the two winning runs is not a general estimate of the cost of a fare.
+Both routes replay at 30, 60 and 120 Hz. The first route covers portrait and landscape, and the second covers portrait. A separate [rival check](../../rivals.test.js) holds boost without steering and finishes third. The times depend on the exact inputs, including the route taken to reach the bolts.
+
+For the first fare, try braking before the blue markings and wait until the speedometer reads about 75 km/h before releasing. This leaves a small margin below the 80 km/h limit. The [timing test](../../race.test.js) checks that irregular frame intervals don't carry a brake input over to the next action.
+
+These portrait captures show the first fare and the finish of the same run in [build 807d4e3](https://github.com/MathDestruction/taxi_rush/commit/807d4e3). Chromium replayed pointer steering and keyboard pedals at uneven frame intervals with reduced motion enabled. After the finish, the retry, WebGL interruption, manual resume, focus loss and restart checks all passed.
+
+<img src="portrait-fare.png" alt="The first passenger adds 35% boost in Salt River" width="42%"> <img src="portrait-results.png" alt="A first-place finish with three fares and no impacts" width="42%">
 
 ### Rendering checks
 
@@ -43,7 +53,7 @@ Chromium with software WebGL sampled 51 frames of a simulated lap at 844 × 390 
 
 ## Camera comparison
 
-These captures hold position and traffic fixed in Woodstock. The first image in each pair shows 104 km/h at cruise and the second shows 135 km/h under boost. The camera sits 3.75 metres above a flat road. A steering change lets the taxi move sideways before the camera catches up. On the flyover the view rises to reveal the landing.
+These earlier captures hold position and traffic fixed in Woodstock. They predate the new obstacles and race gap display. The first image in each pair shows 104 km/h at cruise and the second shows 135 km/h under boost. The camera sits 3.75 metres above a flat road. A steering change lets the taxi move sideways before the camera catches up. On the flyover the view rises to reveal the landing.
 
 <img src="portrait-cruise.png" alt="Portrait cruise" width="45%"> <img src="portrait-woodstock.png" alt="Portrait boost" width="45%">
 
@@ -87,13 +97,11 @@ On a straight at 29 m/s, a 60 px drag in a 390 px viewport selected a line 2.79 
 
 In portrait, the camera limits lateral movement and widens the field of view. The framing tests project the van's corners near both kerbs and during turns. They also check that the centre of the road stays in frame 35 m ahead. Verify obstacle visibility with your own thumbs on screen.
 
-The finish screen reports place, time, pickups, close passes and impacts. Timing records last until you reload. Retry to compare different lines through the same traffic. A visit to another app pauses the race. If the browser temporarily drops WebGL, the game waits for the 3D view to recover before it enables Resume.
+The finish screen reports place, time, fares, bolts, close passes and impacts. Timing records last until you reload. Retry to compare different lines through the same traffic. A visit to another app pauses the race. If the browser temporarily drops WebGL, the game waits for the 3D view to recover before it enables Resume.
 
 ## Replay a clean lap
 
-Run `node --test --test-name-pattern=replays input.test.js` to check the full course after changing the steering, traffic or timing. The [recorded inputs](../../input.test.js) hold Boost with one thumb and make 27 timed drags with the other. They go through the same pointer handlers and fixed physics steps as the game. Each screen orientation has its own drag distances.
-
-The scripted driver finished first in **60.35 seconds** with **21 pickups and zero impacts**. The finish time and totals were identical at 30, 60 and 120 simulated frames per second in both orientations. This establishes that a clean route exists. The next check is how comfortably a person can spot the gaps and make those turns on a phone.
+Run `node --test --test-name-pattern=two-thumb input.test.js` after changing the steering, traffic or timing. Both [recordings](../../input.test.js) go through the same pointer handlers and fixed physics steps as the game. The boost-only route uses 30 timed drags, with different distances for each orientation. The three-fare route uses 33 drags and three short brake holds. Compare the totals with the [two clean laps](#racing-the-other-taxis).
 
 ## What to report
 
