@@ -1,6 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createRace, update, step, ramp, gap } from "./src/race.js";
+import {
+  advanceFrame,
+  createRace,
+  update,
+  step,
+  ramp,
+  gap,
+} from "./src/race.js";
 
 function emptyRoad() {
   const r = createRace(1400);
@@ -8,6 +15,29 @@ function emptyRoad() {
   r.speed = 29;
   return r;
 }
+
+test("a frame boundary never hands the previous braking step to the next input", () => {
+  for (const pattern of [[1], [5, 2, 1, 4, 3]]) {
+    const r = emptyRoad();
+    r.rivals = [];
+    let ticks = 0;
+    let frame = 0;
+    for (let i = 0; i < 250; i++) {
+      const next = frame + pattern[i % pattern.length];
+      const elapsed = ((next * 1000) / 30 - (frame * 1000) / 30) / 1000;
+      advanceFrame(
+        r,
+        () => {
+          ticks++;
+          return { axis: 0, boost: false, brake: i % 2 === 0 };
+        },
+        elapsed,
+      );
+      assert.equal(ticks, next * 4);
+      frame = next;
+    }
+  }
+});
 
 test("steering reverses progressively, then settles without lane snapping", () => {
   const r = emptyRoad();

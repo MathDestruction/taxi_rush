@@ -188,7 +188,7 @@ const fareLine = [
   [57000, 159],
 ];
 // Start and end of each brake pull in frames of the original 30 Hz recording.
-const pedalChanges = [203, 219, 597, 619, 1368, 1387];
+const pedalChanges = [203, 221, 597, 620, 1373, 1388];
 
 function replay(width, height, hz, turns = racingLine, changes = []) {
   const { race, pointer, read } = setup(
@@ -205,12 +205,15 @@ function replay(width, height, hz, turns = racingLine, changes = []) {
   pointer("road", "pointerdown", x, y);
   for (let frame = 1; frame <= 90 * hz && !race.done; frame++) {
     const now = (frame * 1000) / hz;
-    if (pedal < changes.length && frame * 30 >= changes[pedal] * hz) {
+    // The recording labels each 30 Hz frame by its end time. Dispatch the
+    // pointer events at the start of that frame, even on faster displays.
+    const recordedFrame = 1 + ((frame - 1) * 30) / hz;
+    if (pedal < changes.length && recordedFrame >= changes[pedal]) {
       const brake = pedal++ % 2 === 0;
       pointer(brake ? "boost" : "brake", "pointerup");
       pointer(brake ? "brake" : "boost", "pointerdown");
     }
-    if (turn < turns.length && turns[turn][0] <= now) {
+    if (turn < turns.length && turns[turn][0] * 30 <= recordedFrame * 1000) {
       pointer("road", "pointerup", x, y);
       pointer("road", "pointerdown", width / 2, y);
       x = turns[turn++][width < height ? 1 : 2];
@@ -245,5 +248,7 @@ test("a clean two-thumb lap replays consistently at 30, 60 and 120 Hz", (t) => {
 test("a second two-thumb route can win cleanly while collecting every fare", (t) => {
   const lap = replay(390, 844, 30, fareLine, pedalChanges);
   assert.equal(lap.fares, 3);
+  for (const hz of [60, 120])
+    assert.deepEqual(replay(390, 844, hz, fareLine, pedalChanges), lap);
   t.diagnostic(`All fares · ${lap.time.toFixed(3)} s · ${lap.pickups} pickups`);
 });

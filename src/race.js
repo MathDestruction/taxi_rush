@@ -266,11 +266,14 @@ function fly(r, length) {
 // steps share one display frame. Discard long stalls on mobile.
 export function advanceFrame(r, read, seconds) {
   r.remainder += clamp(seconds, 0, 0.2);
-  while (r.remainder >= step && !r.done) {
+  // Two batches ending at the same millisecond can differ by a tiny
+  // rounding error. Don't defer a whole braking tick to the next input.
+  while (r.remainder >= step - 1e-10 && !r.done) {
     const { axis, boost, brake } = read(r);
     update(r, axis, boost, brake);
     r.remainder -= step;
   }
+  if (r.remainder < 0) r.remainder = 0;
 }
 
 export function update(r, axis, boost, brake = false) {
