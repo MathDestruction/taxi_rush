@@ -32,11 +32,13 @@ function overlay(next) {
   const paused = next === "paused";
   $("stats").hidden = paused;
   $("help").hidden = !paused;
+  $("fare-tip").hidden = true;
   if (paused) {
     $("title").textContent = "Paused";
     $("goal").textContent =
       `${districtAt(race.d / length).name} · ${Math.ceil(length - race.d)} m to go`;
-    $("help").textContent = `Place ${race.rank} / 3  ·  ${clock(race.time)}`;
+    $("help").textContent =
+      `Place ${race.rank}/3  ·  ${clock(race.time)}  ·  ${race.fares}/${race.stops.length} fares`;
   } else {
     bestTime = Math.min(bestTime, race.time);
     $("title").textContent = ["You win!", "2nd place", "3rd place"][
@@ -47,6 +49,7 @@ function overlay(next) {
         ? "Best this session"
         : "Best " + clock(bestTime);
     $("goal").textContent = `${clock(race.time)} · ${best}`;
+    $("fares").textContent = `${race.fares}/${race.stops.length}`;
     for (const [id, total] of Object.entries(race.stats))
       $(id).textContent = total;
   }
@@ -123,7 +126,7 @@ if (canRender) {
   requestAnimationFrame(loop);
 } else {
   $("app").classList.add("unavailable");
-  $("start").hidden = $("audio").hidden = true;
+  $("start").hidden = $("audio").hidden = $("fare-tip").hidden = true;
   $("goal").textContent = "3D view unavailable";
   $("help").textContent =
     "This race needs WebGL 2. Try opening the link in Safari or Chrome, or watch the clip below.";

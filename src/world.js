@@ -1,8 +1,9 @@
 import { boostBlur } from "./boost.js";
 import { chase } from "./camera.js";
+import { impactEffects } from "./effects.js";
 import { showWarning } from "./warnings.js";
 import * as T from "three";
-import { bridge, gap, height, ramp } from "./course.js";
+import { bays, bridge, gap, height, ramp } from "./course.js";
 import { frame, length, start } from "./track.js";
 import { relative } from "./traffic.js";
 import { vehicle, setLights } from "./vehicles.js";
@@ -85,6 +86,11 @@ const paint = {
   bakkie: 0xf6e8cb,
 };
 const pool = [];
+const effects = impactEffects(scene, paint);
+const shirts = [0xff862b, 0xffdc44, 0xe74365];
+const passengers = bays.map((_, i) =>
+  model("commuter", shirts[i % shirts.length]),
+);
 const flash = new T.Mesh(
   new T.RingGeometry(0.94, 1, 28).rotateX(-Math.PI / 2),
   new T.MeshBasicMaterial({
@@ -132,11 +138,24 @@ function visible(z, x, r) {
   );
 }
 function drawTraffic(r) {
+  r.stops.forEach(({ d, side, taken }, i) => {
+    const person = passengers[i];
+    person.visible = !taken && visible(d - r.d, side * 8.65, r);
+    if (!person.visible) return;
+    const { p, yaw } = frame(d, side * 8.65);
+    person.position.copy(p);
+    person.position.y += 0.13;
+    person.rotation.y = yaw - side * 0.27;
+    person.scale.x = -side;
+    person.getObjectByName("arm").rotation.z =
+      -0.61 + (reduced.matches ? 0 : 0.43 * Math.sin(8 * r.time));
+  });
   for (let i = 0; i < r.objects.length; i++) {
     const o = r.objects[i];
     const m = (pool[i] ??= model(o.type, paint[o.type]));
     const z = relative(o.d, r.d, length);
-    m.visible = visible(z, o.x, r) && !(o.type === "charge" && o.cool);
+    m.visible =
+      !o.out && visible(z, o.x, r) && !(o.type === "charge" && o.cool);
     if (!m.visible) continue;
     const { p, yaw } = frame(o.d, o.x);
     m.position.copy(p);
@@ -178,6 +197,7 @@ export function draw(r) {
     else bot.shadow.visible = false;
   });
   drawTraffic(r);
+  effects(r, reduced.matches);
   chase(camera, r, reduced.matches);
   backdrop.position.set(camera.position.x, 0, camera.position.z);
   renderer.render(scene, camera);

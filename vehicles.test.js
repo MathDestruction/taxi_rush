@@ -7,7 +7,7 @@ const traffic = ["van", "car", "bus", "bakkie", "bike"];
 const visible = (group) => group.children.filter((child) => child.visible);
 
 test("each placeholder shares one fixed mesh per type and tint", () => {
-  for (const type of [...traffic, "hole", "charge"]) {
+  for (const type of [...traffic, "hole", "charge", "crate"]) {
     const a = vehicle(type, 0x58ce65);
     const b = vehicle(type, 0x58ce65);
     assert(a.isGroup && a.parent === null);
@@ -19,7 +19,7 @@ test("each placeholder shares one fixed mesh per type and tint", () => {
     assert.equal(body.geometry, copy.geometry);
     assert.equal(body.material, copy.material);
     assert.equal(body.geometry.groups.length, 0);
-    if (type === "hole" || type === "charge") {
+    if (!traffic.includes(type)) {
       setLights(a, true, -1, 1);
       assert.deepEqual(visible(a), [body]);
     }

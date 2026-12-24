@@ -1,7 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { length } from "./src/track.js";
-import { flyover, bridge, limit, roadObjects } from "./src/course.js";
+import {
+  flyover,
+  bridge,
+  limit,
+  roadObjects,
+  bays,
+  bayLength,
+  bayEdge,
+  cargo,
+} from "./src/course.js";
 import {
   advanceTraffic,
   trafficX,
@@ -69,7 +78,7 @@ test("civilian traffic follows the tapers and skirts the jump", () => {
   assert.equal(relative(20, 6080, 2000), -60);
 });
 
-test("passing traffic leaves room for merging riders over a full trip", () => {
+test("traffic leaves room for merges, cargo and optional fares over a full trip", () => {
   const objects = roadObjects(length).filter((o) => o.cruise);
   for (const o of objects) o.x = trafficX(o, o.d, length, 0);
   const r = { objects, length, time: 0 };
@@ -78,12 +87,57 @@ test("passing traffic leaves room for merging riders over a full trip", () => {
     advanceTraffic(r, 1 / 30);
     for (let i = 0; i < objects.length; i++) {
       const a = objects[i];
+      assert(Math.abs(a.yaw) < 0.65, `sudden turn near ${a.d}`);
+      for (const stop of bays) {
+        const z = stop.at * length - a.d;
+        if (z >= 0 && z <= bayLength) assert(a.x * stop.side + 1.1 <= bayEdge);
+      }
+      for (const box of cargo)
+        if (Math.abs(box.at * length - a.d) < 5)
+          assert(a.x * box.side + 1.1 < 4.6);
       for (let j = 0; j < i; j++) {
         const b = objects[j];
         const z = Math.abs(relative(a.d, b.d, length));
         if (z >= reach(a) + reach(b) - 4.6) continue;
         assert(Math.abs(a.x - b.x) >= widths[a.type] + widths[b.type] - 2.2);
       }
+    }
+  }
+});
+
+test("cars and buses indicate at least a second before leaving and rejoining their line", () => {
+  for (const [type, start, back, duration, period] of [
+    ["car", 3, 11, 2.4, 16],
+    ["bus", 5, 13, 3.3, 24],
+  ]) {
+    const o = roadObjects(length).find((v) => v.type === type);
+    const r = { objects: [o], length, time: 0 };
+    // Isolate the manoeuvre from kerb space and roadworks.
+    const sample = (time) => {
+      r.time = time;
+      o.d = 20;
+      advanceTraffic(r, 1 / 120);
+      return o.x;
+    };
+    assert.equal(sample(start - 1), o.base);
+    assert.equal(o.signal, -1);
+    assert(sample(start + duration / 2) < o.base - 1);
+    assert.equal(o.signal, -1);
+    const inside = sample(start + duration + 0.1);
+    assert.equal(o.signal, 0);
+    assert.equal(sample(back - 1), inside);
+    assert.equal(o.signal, 1);
+    assert(sample(back + duration / 2) > inside + 1);
+    assert.equal(o.signal, 1);
+    assert.equal(sample(period), o.base);
+    assert.equal(o.signal, 0);
+    if (type === "bus") {
+      assert(inside < -5.8);
+      for (let i = 0; i < 24 * 120; i++) {
+        sample(i / 120);
+        if (i === 10 * 120) assert(o.braking && o.v <= 5.1);
+      }
+      assert.equal(o.v, o.cruise);
     }
   }
 });

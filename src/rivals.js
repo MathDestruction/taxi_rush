@@ -26,7 +26,7 @@ function plan(b, r, other) {
     aim = b.x;
   const risks = [];
   for (const o of r.objects) {
-    if (o.cool) continue;
+    if (o.cool || o.out) continue;
     const z = relative(o.d, b.d, r.length);
     if (z < -reach(o) || z > 65) continue;
     const eta = Math.max(0, z - reach(o)) / Math.max(6, b.speed - o.v);

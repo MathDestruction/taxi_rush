@@ -1,4 +1,5 @@
 import {
+  bays,
   clamp,
   edge,
   flyover,
@@ -16,6 +17,7 @@ import {
   widths,
 } from "./traffic.js";
 import { createRivals, driveBot } from "./rivals.js";
+import { serveFare } from "./fares.js";
 
 export { clamp, edge, gap, ramp, height } from "./course.js";
 export const step = 1 / 120;
@@ -27,6 +29,9 @@ export function createRace(length, curvature = () => 0) {
     length,
     curvature,
     objects,
+    stops: bays.map(({ at, side }) => ({ d: at * length, side, taken: false })),
+    fares: 0,
+    fareFlash: 0,
     rivals: createRivals(),
     roll: 0,
     pitch: 0,
@@ -68,14 +73,21 @@ function spring(r, key, target, k, damping) {
   r[key] += r[velocity] * step;
 }
 
-function impact(r, kind, side, loss) {
+function impact(r, kind, side, loss, label = kind) {
   if (r.hit) return;
   r.hit = 0.52;
   r.speed *= 1 - loss;
   r.vx = side * 5 + r.vx * 0.25;
   if (!r.events) return; // Bots share contact response but not player feedback.
   r.stats.impacts++;
-  r.hitKind = kind;
+  r.hitKind = label;
+  r.strike = {
+    time: r.time,
+    d: r.d + 2.25,
+    x: r.x - Math.sign(side) * 0.95,
+    speed: r.speed,
+    kind: label,
+  };
   r.shock = 1;
   r.rollV += side * 1.6;
   r.bounceV = kind === "hole" ? 3.6 : 1.6;
@@ -130,6 +142,20 @@ function contact(a, o, z, width, depth, length) {
     return;
   }
   if (!a.contacts.has(o)) {
+    // Fast, square hits send light traffic spinning clear. A side scrape,
+    // a slow touch or a heavier vehicle still uses ordinary contact.
+    const boosted = a.active && a.speed >= 31;
+    if (
+      a.events &&
+      !a.hit &&
+      bumper &&
+      a.speed - o.v >= 9 &&
+      (o.type === "bike" || (boosted && o.type === "car"))
+    ) {
+      o.out = { time: a.time, side: -side, speed: a.speed };
+      impact(a, "crash", side, boosted ? 0.12 : 0.28, "spin");
+      return;
+    }
     impact(
       a,
       bumper ? "crash" : "scrape",
@@ -182,6 +208,7 @@ function pass(r, o, z, width, depth) {
 
 function encounters(a, r) {
   for (const o of r.objects) {
+    if (o.out) continue;
     const z = relative(o.d, a.d, r.length);
     if (o.cruise || o.v) {
       const width = widths[o.type],
@@ -190,7 +217,7 @@ function encounters(a, r) {
       contact(a, o, z, width, depth, r.length);
       continue;
     }
-    if (Math.abs(z) > 1.6 || Math.abs(o.x - a.x) > widths[o.type]) {
+    if (Math.abs(z) > reach(o) || Math.abs(o.x - a.x) > widths[o.type]) {
       a.contacts.delete(o);
       continue;
     }
@@ -204,6 +231,10 @@ function encounters(a, r) {
         r.glow = 0.5;
         r.events.push("charge");
       } else a.charge = 1.05;
+    } else if (o.type === "crate" && !a.air) {
+      const side = Math.sign(a.x - o.x) || -Math.sign(o.x);
+      o.out = { time: r.time, side: -side, speed: a.speed };
+      impact(a, "crash", side * 0.6, a.active ? 0.06 : 0.24, "crate");
     } else if (!a.air) {
       impact(a, "hole", Math.sign(a.x - o.x) * 0.45, 0.25);
     }
@@ -276,6 +307,7 @@ export function update(r, axis, boost, brake = false) {
   r.following = false;
   advanceTraffic(r, dt);
   encounters(r, r);
+  serveFare(r, dt);
   for (const b of r.rivals) {
     driveBot(
       b,

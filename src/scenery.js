@@ -1,5 +1,8 @@
 import * as T from "three";
 import {
+  bays,
+  bayEdge,
+  bayLength,
   bridge,
   districtAt,
   gap,
@@ -257,6 +260,34 @@ function waterfront(part, d, i, coast) {
   }
 }
 
+function pickupBays(part) {
+  for (const { at: fraction, side } of bays) {
+    const end = fraction * length;
+    for (let offset = 1; offset < bayLength; offset += 2) {
+      const bay = at(end - offset, (side * (bayEdge + 7.75)) / 2);
+      part(bay, 0x08759b, 0, 0.029, 0, 7.75 - bayEdge, 0.02, 2.05);
+      part(bay, 0x53edff, side * 1.51, 0.051, 0, 0.31, 0.02, 2.04);
+      part(bay, 0x53edff, -side * 1.57, 0.051, 0, 0.31, 0.02, 1.3);
+      if (offset % 6 === 3) {
+        for (const dir of [-1, 1])
+          part(
+            bay,
+            0xbcffff,
+            dir * 0.48,
+            0.052,
+            0,
+            1.36,
+            0.02,
+            0.36,
+            cube,
+            0,
+            -dir * 0.68,
+          );
+      }
+    }
+  }
+}
+
 function roadworks(part) {
   for (const work of works) {
     const s = work.side;
@@ -479,7 +510,14 @@ export function buildTown(scene) {
       }
       if (i % 6 === 0)
         building(part, d, s, i / 6 + (s === 1 ? 3 : 0), district);
-      if (i % 8 === 0 && district !== "Woodstock") {
+      if (
+        i % 8 === 0 &&
+        district !== "Woodstock" &&
+        !bays.some(
+          ({ at, side }) =>
+            side === s && d >= at * length - 45 && d < at * length + 6,
+        )
+      ) {
         const tree = at(d, 10 * s);
         if (coast) palm(part, tree, i / 8);
         else {
@@ -519,6 +557,7 @@ export function buildTown(scene) {
         Math.PI,
       );
   }
+  pickupBays(part);
   roadworks(part);
   finish(part);
   const crossing = flyover(part);

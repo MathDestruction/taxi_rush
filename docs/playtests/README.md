@@ -10,6 +10,26 @@ This clip predates the lower camera. It cuts between three parts of one scripted
 
 If a browser cannot start WebGL 2, the menu shows a still of the starting grid and a **Watch gameplay** link. Try the game link in a standalone browser to drive. The video downloads only when opened.
 
+## Traffic and fares
+
+This is the Phase 5 handling prototype. Check for **3 optional fares** on the start screen. The vehicle and street shapes are still placeholders. The camera, free steering, pedals and 2.16 km route are unchanged.
+
+| What to try | What to look for |
+| --- | --- |
+| Watch the first pothole, about 93 m after the start | A yellow triangle floats over the hazard. Coral means your current lateral position overlaps the hit area. Steer until it turns yellow. The broken black and yellow rim allows a small graze. |
+| Keep right through the opening bend | A stack of orange cargo sits about 129 m from the grid. There are six stacks in total. Hitting one breaks it and costs speed. Boost reduces the penalty. |
+| Follow a courier, hatchback or bus | Of the 39 civilian vehicles, 14 are couriers, 15 are cars, six are buses and four are bakkies. Watch for a flashing indicator before a planned change of line. Some buses pull over to the left, slow down and indicate before pulling back out. |
+| Compare a close pass, a scrape and a direct hit | A clean close pass earns up to 10% boost. A hard rear hit can spin a bike clear. Catch a hatchback squarely at over 112 km/h under boost to knock it aside. Either spin counts as an impact. Bakkies and buses still require steering around. |
+| Find a waving commuter | A blue prompt temporarily replaces the district and distance. Follow the indicated side and slow to 80 km/h or below inside the marked bay. Each fare earns up to 35% of a full boost gauge, once. Skipping one has no direct penalty. |
+
+The three optional bays end around 274 m on the right in Salt River, 754 m on the left in Woodstock and 1,683 m on the right in Sea Point. Each bay is 24 m long. Try braking just before the first blue markings. Pause to check your fare count. Compare finishing time, fares, bolts, close passes and impacts after two runs.
+
+The clean two-thumb replay in [input.test.js](../../input.test.js) finishes first in 59.658 seconds with 22 bolts and zero impacts at 30, 60 and 120 Hz in both orientations. That scripted run skips the fares. It checks that a route stays open. It does not measure how easy it is for a person to drive it.
+
+### Rendering checks
+
+Chromium with software WebGL sampled 51 frames of a simulated lap at 844 × 390 with a 1.5× drawing buffer. The counters include the boost pass. Draw calls averaged 35.7 and peaked at 48. Triangle counts averaged 46,996 and peaked at 65,675. After warmup, the renderer stayed at 33 geometries, one texture and ten shader programs through 12 restarts. The canvas fit after rotation to 375 × 812 and back. These figures describe rendering work. Phone frame rate and thumb feel still need physical-device testing.
+
 ## Camera comparison
 
 These captures hold position and traffic fixed in Woodstock. The first image in each pair shows 104 km/h at cruise and the second shows 135 km/h under boost. The camera sits 3.75 metres above a flat road. A steering change lets the taxi move sideways before the camera catches up. On the flyover the view rises to reveal the landing.

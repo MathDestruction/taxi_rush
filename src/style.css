@@ -422,6 +422,17 @@ p {
   color: var(--sky);
   font-size: 0.9em;
 }
+#leg.fare {
+  color: var(--navy);
+  background: #69eeff;
+  border-color: var(--navy);
+}
+#leg.fare #remaining {
+  color: inherit;
+}
+#leg.fare #progress {
+  background: #008fb8;
+}
 #progress {
   position: absolute;
   inset: auto 0 0;
@@ -436,6 +447,14 @@ p {
 }
 #help {
   color: #d0e1ec;
+}
+#help:has(+ #fare-tip:not([hidden])) {
+  margin-bottom: 0;
+}
+#fare-tip {
+  color: var(--sky);
+  font-size: 13px;
+  margin-top: 3px;
 }
 #restart {
   width: 100%;
@@ -471,7 +490,7 @@ p {
 #stats {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   margin: 16px 0;
   text-align: center;
 }
@@ -492,5 +511,24 @@ button:disabled {
 @media (max-height: 360px) {
   #stats {
     margin: 8px 0;
+  }
+}
+@media (max-height: 300px) {
+  section {
+    padding-block: 8px;
+  }
+  h1 {
+    margin: 2px 0;
+    font-size: 29px;
+  }
+  #fare-tip {
+    margin-block: 0 6px;
+  }
+  #help {
+    margin-block: 2px 6px;
+    line-height: 1.25;
+  }
+  #audio {
+    margin-top: 0;
   }
 }

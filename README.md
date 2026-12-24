@@ -1,8 +1,10 @@
 # Taxi Rush
 
-[Play Taxi Rush](https://taxi-rush-beryl.vercel.app/) · [Compare cruise and boost](docs/playtests/README.md#camera-comparison) · [Controls](#play-the-driving-prototype) · [Mobile playtest and screenshots](docs/playtests/README.md)
+[Play Taxi Rush](https://taxi-rush-beryl.vercel.app/) · [Traffic and fares](docs/playtests/README.md#traffic-and-fares) · [Compare cruise and boost](docs/playtests/README.md#camera-comparison) · [Controls](#play-the-driving-prototype)
 
 Beat two rival taxis to the Civic Centre on a 2.16 km Cape Town circuit. This prototype uses simple shapes to test handling, traffic and camera movement. The modelling studies below describe the intended art direction.
+
+The current prototype adds 13 moving vehicles, breakable cargo and three optional passenger pickups. Look for the **3 optional fares** tip on the start screen. A yellow warning triangle marks the next pothole. It turns coral if your current line would take you through the hole.
 
 [Six modelling references and low-poly guide](docs/concepts/README.md) · [Gameplay and camera review](docs/race-review.md) · [Driving and mobile test plan](docs/cape-town.md) · [Production roadmap](docs/production.md)
 
@@ -79,13 +81,17 @@ These cinematic angles show vehicle details. Pull back for playable steering.
 
 One lap typically takes 60–90 seconds. The course compresses Salt River, Woodstock, the Foreshore, the harbour, Sea Point and the Civic Centre into a fictional circuit. The top display shows the district and distance left. Follow the minimap, line up for the automatic jump and cross the chequered line.
 
-Pause with the button or Escape. Resume or restart from the pause screen. Retries use the same starting conditions. The results show your time, pickups, close passes and impacts. Your fastest time stays visible until you reload the page.
+For a fare, follow the blue **Fare left** or **Fare right** prompt. Enter the blue bay at 80 km/h or slower to pick up a commuter and earn up to 35% of a full boost gauge. You can also race straight through. The commuters stay on the pavement.
+
+Pause with the button or Escape. Resume or restart from the pause screen. Retries use the same starting conditions. The results show your time, fares, lightning bolts, close passes and impacts. Your fastest time stays visible until you reload the page.
 
 The scenery and vehicles are simple geometry. Race position counts only the two computer taxis and the player. Timing, impacts and steering are still being tuned. Run `npm run build` for the production bundle.
 
 ### Handling playtest
 
-Try a gentle correction through a bend, then reverse direction quickly. Compare a glancing side impact with following a bus too closely. Steer around slower traffic to regain speed. Passing close without touching the other vehicle earns up to 10% of a full boost gauge once your taxi is clear. Rivals can take pickups before you do. Look for blinking indicators on couriers, bright brake lights on hatchbacks and yellow chevrons pointing to the open road at construction zones.
+Try a gentle correction through a bend, then reverse direction quickly. Compare a glancing side impact with following a bus too closely. Steer around slower traffic to regain speed. Passing close without touching the other vehicle earns up to 10% of a full boost gauge once your taxi is clear. Rivals can take lightning bolts before you do. Watch for blinking indicators on couriers, hatchbacks and buses, bright brake lights and yellow chevrons pointing to the open road at construction zones.
+
+A hard rear hit can send a bike spinning. A fast boost can knock a hatchback aside or smash through a stack of orange cargo with less speed loss. Buses and bakkies still block the taxi. Impacts cost speed and count on the results screen.
 
 The flyover launches automatically with a minimum takeoff speed so the gap is always reachable. Boost before the lip for a higher, shorter flight. Steering authority is reduced in midair.
 

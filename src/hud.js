@@ -1,7 +1,10 @@
 import { point, length } from "./track.js";
 
 import { districtAt } from "./course.js";
+import { fareReward, fareSpeed, upcomingFare } from "./fares.js";
 const impacts = {
+  spin: "Spinout!",
+  crate: "Cargo!",
   hole: "Pothole!",
   barrier: "Barrier!",
   scrape: "Scrape",
@@ -68,14 +71,24 @@ export function clock(time) {
 export function hud(r) {
   label("place", String(r.rank));
   label("clock", clock(r.time));
-  label("district", districtAt(r.d / length).name);
+  const fare = upcomingFare(r);
   const metres = Math.max(0, length - r.d);
-  label(
-    "remaining",
-    metres >= 1000
-      ? (metres / 1000).toFixed(2) + " km"
-      : Math.ceil(metres) + " m",
-  );
+  $("leg").classList.toggle("fare", !!fare || !!r.fareFlash);
+  if (r.fareFlash) {
+    label("district", `Fare ${r.fares}/${r.stops.length}`);
+    label("remaining", `+${Math.round(fareReward * 100)}% boost`);
+  } else if (fare) {
+    label("district", fare.side > 0 ? "Fare right" : "Fare left");
+    label("remaining", `≤ ${fareSpeed} km/h`);
+  } else {
+    label("district", districtAt(r.d / length).name);
+    label(
+      "remaining",
+      metres >= 1000
+        ? (metres / 1000).toFixed(2) + " km"
+        : Math.ceil(metres) + " m",
+    );
+  }
   $("progress").style.transform = "scaleX(" + (r.d / length).toFixed(3) + ")";
   label("velocity", String(Math.round(r.speed * 3.6)));
   label(
@@ -90,7 +103,7 @@ export function hud(r) {
         ? "Steer around"
         : r.near
           ? "Close pass +10%"
-          : r.glow
+          : r.glow && !r.fareFlash
             ? "+ Charge"
             : "",
   );

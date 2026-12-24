@@ -119,6 +119,42 @@ const holes = [
   [953, -1.6],
 ];
 
+// The commuter stands on the pavement at the far end of the marked bay.
+export const bays = [
+  { at: 0.127, side: 1 },
+  { at: 0.35, side: -1 },
+  { at: 0.781, side: 1 },
+];
+export const bayLength = 24,
+  bayEdge = 4.3;
+export const cargo = [
+  { at: 0.06, side: 1 },
+  { at: 0.187, side: -1 },
+  { at: 0.382, side: 1 },
+  { at: 0.574, side: -1 },
+  { at: 0.716, side: 1 },
+  { at: 0.943, side: -1 },
+];
+const roadside = [
+  ...bays.map((bay) => ({ ...bay, before: bayLength })),
+  ...cargo,
+];
+
+// Through traffic eases around the marked kerb space. The player and other
+// taxis can still drive all the way to the kerb here.
+export function keepClear(x, d, length) {
+  if (Math.abs(x) <= 3) return x;
+  for (const zone of roadside) {
+    if (zone.side * x < 0) continue;
+    const z = zone.at * length - d;
+    const before = zone.before ?? 0;
+    if (z < -40 || z > 40 + before) continue;
+    const fraction = smooth((40 + z) / 34) * smooth((40 + before - z) / 34);
+    return x + (zone.side * 3 - x) * fraction;
+  }
+  return x;
+}
+
 // Initial positions and cruising speeds. Only the two taxis count toward rank.
 const traffic = [
   ["bike", 18, -4.7, 15],
@@ -147,6 +183,19 @@ const traffic = [
   ["bike", 866, -4.7, 16],
   ["bus", 909, 4.8, 12],
   ["car", 975, -4.8, 17],
+  ["car", 31, 0, 15],
+  ["bike", 69, 4.7, 17],
+  ["bike", 156, -4.7, 16],
+  ["car", 222, 4.8, 16],
+  ["bike", 284, -4.7, 15],
+  ["car", 340, 0, 17],
+  ["bike", 420, -4.7, 16],
+  ["car", 548, -4.8, 16],
+  ["bike", 664, 4.7, 17],
+  ["car", 714, 0, 16],
+  ["bike", 795, 4.7, 17],
+  ["car", 890, -4.8, 15],
+  ["bike", 942, 4.7, 16],
 ];
 export function roadObjects(length) {
   const items = [];
@@ -163,6 +212,7 @@ export function roadObjects(length) {
   }
   for (const pair of charges) add("charge", ...pair);
   for (const pair of holes) add("hole", ...pair);
+  for (const { at, side } of cargo) add("crate", at * 1000, side * 5.7);
   const counts = {};
   for (const row of traffic) {
     add(...row);

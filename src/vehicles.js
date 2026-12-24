@@ -17,7 +17,7 @@ const brakes = mergeGeometries([
   cube.clone().scale(0.88, 0.14, 0.06).translate(0, 0.22, 0),
 ]);
 
-function build(type, color) {
+function build(type, color, airborne) {
   const parts = [];
   function part(tint, x, y, z, w, h, l, shape = cube) {
     const geo = shape.clone().scale(w, h, l).translate(x, y, z);
@@ -31,7 +31,56 @@ function build(type, color) {
 
   const bike = type === "bike";
   let rear;
-  if (type === "hole") {
+  if (type === "crate") {
+    part(0x303340, 0, 0.055, 0, 2.6, 1, 1.8, disc);
+    for (const [x, y] of [
+      [-0.52, 0.5],
+      [0.52, 0.5],
+      [0, 1.48],
+    ]) {
+      part(0xfb782a, x, y, 0, 1, 0.96, 1.05);
+      part(0xffdb88, x, y, 0, 0.23, 0.97, 1.07);
+      part(navy, x, y - 0.39, 0, 1.02, 0.14, 1.08);
+      part(0xfff0c8, x + 0.22, y + 0.09, 0.54, 0.34, 0.22, 0.02);
+    }
+  } else if (type === "commuter") {
+    part(0x59444b, 0, 0.015, 0, 1.2, 1, 0.72, disc);
+    for (const s of [-1, 1]) part(navy, 0.16 * s, 0.4, 0, 0.22, 0.8, 0.28);
+    part(color, 0, 1.08, 0, 0.65, 0.76, 0.42);
+    part(0x904a2a, 0, 1.72, 0, 0.5, 0.56, 0.49, ball);
+    part(navy, 0, 1.92, -0.02, 0.54, 0.35, 0.54, ball);
+    part(color, -0.4, 1.09, 0, 0.18, 0.65, 0.24);
+    part(0x904a2a, -0.4, 0.7, 0, 0.17, 0.2, 0.2);
+    // Passenger pictogram above the waving placeholder.
+    part(
+      navy,
+      0,
+      3.55,
+      0,
+      1,
+      1,
+      1,
+      cube
+        .clone()
+        .scale(1.64, 1.64, 0.16)
+        .rotateZ(Math.PI / 4),
+    );
+    part(
+      0x45eaff,
+      0,
+      3.55,
+      0.09,
+      1,
+      1,
+      1,
+      cube
+        .clone()
+        .scale(1.4, 1.4, 0.06)
+        .rotateZ(Math.PI / 4),
+    );
+    part(navy, 0, 3.82, 0.16, 0.51, 0.51, 0.1, ball);
+    part(navy, 0, 3.28, 0.16, 1.04, 0.55, 0.1, ball);
+  } else if (type === "hole") {
     // Broken asphalt with an alternating painted rim visible at a low angle.
     part(0x141524, 0, 0.06, 0, 3.15, 1, 2.65, disc);
     part(0x070815, 0, 0.075, 0, 2.58, 1, 2.1, disc);
@@ -85,7 +134,7 @@ function build(type, color) {
     part(color, 0, 1.52, 0.56, 1, 0.85, 0.76);
     part(navy, 0, 0.43, 0.6, 0.3, 0.8, 0.85);
     part(lens, 0, 0.95, 0.9, 0.45, 0.2, 0.1);
-    part(0x303340, 0, 0.065, 0, 1.25, 1, 2.25, disc);
+    if (!airborne) part(0x303340, 0, 0.065, 0, 1.25, 1, 2.25, disc);
   } else {
     const truck = type === "bakkie";
     const l = truck ? 4.8 : type === "bus" ? 9 : type === "car" ? 3.8 : 4.6;
@@ -117,7 +166,7 @@ function build(type, color) {
       for (const end of [-1, 1])
         part(0x171826, x, 0.41, end * l * 0.32, 0.32, 0.83, 0.84);
     }
-    if (type !== "van")
+    if (type !== "van" && !airborne)
       part(
         0x303340,
         0,
@@ -133,7 +182,16 @@ function build(type, color) {
   const group = new T.Group();
   const material = type === "charge" ? pickup : paint;
   group.add(new T.Mesh(mergeGeometries(parts), material));
-  if (rear !== undefined) {
+  if (type === "commuter") {
+    const arm = new T.Mesh(
+      cube.clone().scale(0.19, 0.79, 0.23).translate(0, 0.34, 0),
+      new T.MeshLambertMaterial({ color }),
+    );
+    arm.name = "arm";
+    arm.position.set(0.37, 1.36, 0);
+    group.add(arm);
+  }
+  if (rear !== undefined && !airborne) {
     const brake = new T.Mesh(bike ? cube : brakes, red);
     brake.name = "brake";
     brake.position.set(0, bike ? 0.95 : 0.87, rear + 0.13);
@@ -151,9 +209,9 @@ function build(type, color) {
 
 // Clones share immutable geometry and materials while keeping their own light state.
 const models = new Map();
-export function vehicle(type, color) {
-  const key = type === "hole" || type === "charge" ? type : `${type}:${color}`;
-  if (!models.has(key)) models.set(key, build(type, color));
+export function vehicle(type, color, airborne = false) {
+  const key = `${type}:${color}:${airborne}`;
+  if (!models.has(key)) models.set(key, build(type, color, airborne));
   return models.get(key).clone();
 }
 
