@@ -199,7 +199,9 @@ function pass(r, o, z, width, depth) {
       o.passing = "close";
   } else if (z < -depth && o.passing === "close") {
     o.passing = false;
+    const previous = r.charge;
     r.charge = Math.min(1, r.charge + 0.1);
+    r.passGain = Math.round((r.charge - previous) * 100);
     r.stats.passes++;
     r.near = 0.7;
     r.events.push("near");

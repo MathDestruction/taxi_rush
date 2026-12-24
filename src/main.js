@@ -10,7 +10,8 @@ import { hud, clock } from "./hud.js";
 const $ = (id) => document.getElementById(id);
 let race = createRace(length, curvature);
 let bestTime = Infinity;
-$("location").textContent = `Cape Town · ${(length / 1000).toFixed(2)} km`;
+const courseTitle = `Cape Town · ${(length / 1000).toFixed(2)} km`;
+$("location").textContent = courseTitle;
 let mode = "menu",
   sound = true,
   last = performance.now();
@@ -30,6 +31,9 @@ function overlay(next) {
   $("hud").hidden = true;
   $("overlay").hidden = false;
   const paused = next === "paused";
+  $("location").textContent = paused
+    ? `Build ${import.meta.env.BUILD_ID}`
+    : courseTitle;
   $("stats").hidden = paused;
   $("help").hidden = !paused;
   $("fare-tip").hidden = true;

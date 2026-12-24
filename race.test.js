@@ -136,6 +136,24 @@ test("a clean close pass rewards once while a scrape earns nothing", () => {
   }
 });
 
+test("a clean pass reports only the charge that fits in the gauge", () => {
+  for (const [charge, gain] of [
+    [0.65, 10],
+    [0.97, 3],
+    [1, 0],
+  ]) {
+    const r = emptyRoad();
+    r.rivals = [];
+    r.charge = charge;
+    r.objects.push({ type: "car", d: 10, x: 2.47, v: 14, cool: 0 });
+    for (let i = 0; i < 150; i++) update(r, 0, false);
+    assert.equal(r.stats.passes, 1);
+    assert(r.near > 0);
+    assert.equal(r.passGain, gain);
+    assert.equal(r.charge, Math.min(1, charge + 0.1));
+  }
+});
+
 test("a follower slows down without an unseen rear hit on the player", () => {
   const r = emptyRoad();
   r.rivals = [];

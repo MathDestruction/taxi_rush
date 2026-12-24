@@ -61,6 +61,14 @@ function label(id, value) {
   const node = $(id);
   if (node.textContent !== value) node.textContent = value;
 }
+
+function drivingCue(r) {
+  if (r.hit) return impacts[r.hitKind];
+  if (r.blocked > 1) return "Steer around";
+  if (r.near) return r.passGain ? `Close pass +${r.passGain}%` : "Close pass";
+  return r.glow && !r.fareFlash ? "+ Charge" : "";
+}
+
 export function clock(time) {
   const tenths = Math.floor(time * 10);
   return (
@@ -102,18 +110,7 @@ export function hud(r) {
     "action",
     r.braking ? "Braking" : r.active ? "Boosting" : r.empty ? "Empty" : "",
   );
-  label(
-    "cue",
-    r.hit
-      ? impacts[r.hitKind]
-      : r.blocked > 1
-        ? "Steer around"
-        : r.near
-          ? "Close pass +10%"
-          : r.glow && !r.fareFlash
-            ? "+ Charge"
-            : "",
-  );
+  label("cue", drivingCue(r));
   const states = $("hud").classList;
   states.toggle("hit", !!r.hit);
   states.toggle("impact", r.shock > 0.55);

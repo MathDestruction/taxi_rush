@@ -83,7 +83,7 @@ One lap typically takes 60–90 seconds. The course compresses Salt River, Woods
 
 For a fare, follow the blue **Fare left** or **Fare right** prompt. Enter the blue bay at 80 km/h or slower to pick up a commuter and earn up to 35% of a full boost gauge. You can also race straight through. The commuters stay on the pavement.
 
-Pause with the button or Escape. Resume or restart from the pause screen. Retries use the same starting conditions. The results show your time, fares, lightning bolts, close passes and impacts. Your fastest time stays visible until you reload the page.
+Pause with the button or Escape. The pause screen shows the build above **Paused**. On Vercel, compare its seven characters with the latest commit on GitHub. Resume or restart from the same screen. Retries use the same starting conditions. The results show your time, fares, lightning bolts, close passes and impacts. Your fastest time stays visible until you reload the page.
 
 The scenery and vehicles are simple geometry. Race position counts only the two computer taxis and the player. Timing, impacts and steering are still being tuned. Run `npm run build` for the production bundle.
 
@@ -97,4 +97,4 @@ The flyover launches automatically with a minimum takeoff speed so the gap is al
 
 Toggle sound and vibration together on the start or pause screen. Vibration depends on browser support. System reduced motion disables the camera shake, bank, steering lag in the camera, boost zoom, peripheral blur and speed streaks.
 
-Run `npm test` to check touch controls, course layout, traffic, collisions and vehicle models.
+Run `npm test` to check touch controls, course layout, traffic, collisions and vehicle models. Run [the mobile browser checks](docs/playtests/README.md#mobile-browser-checks) with `npm run test:mobile`.

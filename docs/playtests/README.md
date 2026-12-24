@@ -76,7 +76,7 @@ Try the flyover once at cruising speed and again with boost before the arrows. W
 
 ### Harbour, Sea Point and Civic Centre
 
-At the harbour, aim toward the cones on the left, then steer away. The first intentional reversal should pull the taxi off the barrier. The chevrons point toward the open side. Before the finish, compare following a bus with overtaking it closely. A clean close pass gives up to 10% of a full boost gauge after you clear the other vehicle.
+At the harbour, aim toward the cones on the left, then steer away. The first intentional reversal should pull the taxi off the barrier. The chevrons point toward the open side. Before the finish, compare following a bus with overtaking it closely. A clean close pass gives up to 10% of a full boost gauge after you clear the other vehicle. At 97% charge the message reads **Close pass +3%**. At full charge the pass still counts and the message reads **Close pass**.
 
 ![Earlier camera view of roadworks narrowing the harbour bend beside the cranes](harbour-works.png)
 
@@ -103,7 +103,15 @@ The finish screen reports place, time, fares, bolts, close passes and impacts. T
 
 Run `node --test --test-name-pattern=two-thumb input.test.js` after changing the steering, traffic or timing. Both [recordings](../../input.test.js) go through the same pointer handlers and fixed physics steps as the game. The boost-only route uses 30 timed drags, with different distances for each orientation. The three-fare route uses 33 drags and three short brake holds. Compare the totals with the [two clean laps](#racing-the-other-taxis).
 
+## Mobile browser checks
+
+After `npm ci`, run `npm run test:mobile`. The check starts and stops its own local Vite server. It looks for Chromium at `CHROMIUM_PATH`, then `/usr/bin/chromium`, then Playwright's default location. If you have no Chromium installation, run `npx playwright install chromium` once.
+
+The check sends touch events for thumb drift, braking, boosting and two-thumb steering. It pauses, verifies the close pass messages, rotates the viewport and uses the game's camera to render eight pothole approaches. These include a bend in Woodstock at 568 × 320 and a short landscape viewport at 568 × 260. A hidden warning or overlap with the map, position, district, timer or pause button fails the check.
+
 ## What to report
+
+Pause and include the **Build** shown above the title. Vercel supplies the first seven characters of the Git commit. When no revision is available, the label reads **Build local**.
 
 Send the phone model, orientation, district and approximate distance remaining. For handling, describe the thumb movement and what the taxi did. For traffic, note whether you could see the warning and an escape route soon enough. For the flyover, note when you first saw the landing.
 
