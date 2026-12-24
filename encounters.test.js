@@ -26,6 +26,7 @@ test("each marked bay grants one fare and 35% boost after a deliberate brake", (
     for (let tick = 0; tick < 90; tick++) update(r, 0, false, true);
     assert(stop.taken);
     assert.equal(r.fares, i + 1);
+    assert.equal(r.fareGain, i === 2 ? 30 : 35);
     assert.equal(r.stats.pickups, 0);
     assert.equal(r.charge, Math.min(1, r.fares * fareReward));
     assert(r.fareFlash > 0);

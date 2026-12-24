@@ -19,6 +19,24 @@ export function createRivals() {
   }));
 }
 
+// Show the next place to catch. In first, show how close the pursuer is.
+export function raceGap(r) {
+  let ahead, behind;
+  for (const bot of r.rivals) {
+    if (bot.d > r.d) {
+      if (!ahead || bot.d < ahead.d) ahead = bot;
+    } else if (!behind || bot.d > behind.d) behind = bot;
+  }
+  if (!ahead && !behind) return null;
+  const place = r.rank === 3 ? "2nd" : "1st";
+  if (ahead && ahead.d >= r.length) return { label: place, value: "Done" };
+  const gap = Math.abs((ahead ?? behind).d - r.d);
+  return {
+    label: ahead ? "To " + place : "Lead",
+    value: Math.round(gap) + " m",
+  };
+}
+
 // Sample possible lines at 8 Hz. Predict where moving hazards will be when
 // caught and leave enough time to move off the closing side of a taper.
 function plan(b, r, other) {
@@ -79,7 +97,10 @@ export function driveBot(b, r, other, dt) {
   b.hit = Math.max(0, b.hit - dt);
   b.active = b.charge > 0 && !b.hit;
   if (b.active) b.charge -= dt;
-  const pace = 27.5 + b.side * 0.5 + clamp((r.d - b.d) * 0.035, -1.6, 1.6);
+  // Gold cruises at 102 km/h and violet at 109. Ease the pace when ahead
+  // and let a pursuer recover a modest gap. Even at maximum catch-up the
+  // driver still needs a pickup to reach boost speed.
+  const pace = 29.3 + b.side * 0.9 + clamp((r.d - b.d) * 0.08, -1.8, 4.5);
   b.speed += ((b.active ? 36 : pace) - b.speed) * dt * (b.hit ? 0.65 : 2);
   b.d += b.speed * dt;
   b.vx += (clamp((b.target - b.x) * 4, -8, 8) - b.vx) * dt * 10;

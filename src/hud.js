@@ -1,7 +1,8 @@
 import { point, length } from "./track.js";
 
 import { districtAt } from "./course.js";
-import { fareReward, fareSpeed, upcomingFare } from "./fares.js";
+import { fareSpeed, upcomingFare } from "./fares.js";
+import { raceGap } from "./rivals.js";
 const impacts = {
   spin: "Spinout!",
   crate: "Cargo!",
@@ -70,13 +71,19 @@ export function clock(time) {
 }
 export function hud(r) {
   label("place", String(r.rank));
+  const gap = raceGap(r);
+  $("split").hidden = !gap;
+  if (gap) {
+    label("gap-label", gap.label);
+    label("gap-value", gap.value);
+  }
   label("clock", clock(r.time));
   const fare = upcomingFare(r);
   const metres = Math.max(0, length - r.d);
   $("leg").classList.toggle("fare", !!fare || !!r.fareFlash);
   if (r.fareFlash) {
     label("district", `Fare ${r.fares}/${r.stops.length}`);
-    label("remaining", `+${Math.round(fareReward * 100)}% boost`);
+    label("remaining", r.fareGain ? `+${r.fareGain}% boost` : "Boost full");
   } else if (fare) {
     label("district", fare.side > 0 ? "Fare right" : "Fare left");
     label("remaining", `≤ ${fareSpeed} km/h`);

@@ -117,7 +117,7 @@ test("a reversal steers away from every narrowing barrier immediately", () => {
 // Recorded from a scripted clean lap. Each turn resets the steering thumb to
 // mid-screen before dragging to the indicated x. The other thumb holds boost.
 // Entries are [time in ms, x at 390 × 844, x at 844 × 390].
-const turns = [
+const racingLine = [
   [2500, 170, 396],
   [3000, 145, 369],
   [4000, 158, 383],
@@ -150,7 +150,47 @@ const turns = [
   [59500, 157, 382],
 ];
 
-function replay(width, height, hz) {
+// A second portrait recording visits all three bays. The steering thumb
+// stays on the road while the pedal thumb switches from boost to brake.
+const fareLine = [
+  [2500, 170],
+  [3000, 145],
+  [4000, 158],
+  [5500, 172],
+  [6000, 385],
+  [7500, 210],
+  [10000, 145],
+  [11000, 173],
+  [12500, 246],
+  [13000, 54],
+  [13500, 161],
+  [14000, 170],
+  [16500, 259],
+  [20000, 57],
+  [22000, 235],
+  [23500, 247],
+  [25000, 221],
+  [25500, 247],
+  [31000, 144],
+  [35000, 286],
+  [37500, 159],
+  [39500, 247],
+  [40000, 146],
+  [41000, 133],
+  [42500, 170],
+  [44500, 348],
+  [47000, 130],
+  [50500, 121],
+  [51500, 159],
+  [53500, 261],
+  [55000, 247],
+  [55500, 222],
+  [57000, 159],
+];
+// Start and end of each brake pull in frames of the original 30 Hz recording.
+const pedalChanges = [203, 219, 597, 619, 1368, 1387];
+
+function replay(width, height, hz, turns = racingLine, changes = []) {
   const { race, pointer, read } = setup(
     createRace(length, curvature),
     width,
@@ -159,11 +199,17 @@ function replay(width, height, hz) {
   const y = Math.floor(height * 0.68);
   let x = width / 2,
     turn = 0,
+    pedal = 0,
     previous = 0;
   pointer("boost", "pointerdown", width - 60, height - 40);
   pointer("road", "pointerdown", x, y);
   for (let frame = 1; frame <= 90 * hz && !race.done; frame++) {
     const now = (frame * 1000) / hz;
+    if (pedal < changes.length && frame * 30 >= changes[pedal] * hz) {
+      const brake = pedal++ % 2 === 0;
+      pointer(brake ? "boost" : "brake", "pointerup");
+      pointer(brake ? "brake" : "boost", "pointerdown");
+    }
     if (turn < turns.length && turns[turn][0] <= now) {
       pointer("road", "pointerup", x, y);
       pointer("road", "pointerdown", width / 2, y);
@@ -175,9 +221,10 @@ function replay(width, height, hz) {
   }
   assert(race.done);
   assert.equal(turn, turns.length);
+  assert.equal(pedal, changes.length);
   assert.equal(race.rank, 1);
   assert.equal(race.stats.impacts, 0);
-  return { time: race.time, ...race.stats };
+  return { time: race.time, fares: race.fares, ...race.stats };
 }
 
 test("a clean two-thumb lap replays consistently at 30, 60 and 120 Hz", (t) => {
@@ -186,10 +233,17 @@ test("a clean two-thumb lap replays consistently at 30, 60 and 120 Hz", (t) => {
     [844, 390],
   ]) {
     const lap = replay(width, height, 30);
+    assert.equal(lap.fares, 0);
     t.diagnostic(
       `${width} × ${height} · ${lap.time.toFixed(3)} s · ${lap.pickups} pickups`,
     );
     for (const hz of [60, 120])
       assert.deepEqual(replay(width, height, hz), lap);
   }
+});
+
+test("a second two-thumb route can win cleanly while collecting every fare", (t) => {
+  const lap = replay(390, 844, 30, fareLine, pedalChanges);
+  assert.equal(lap.fares, 3);
+  t.diagnostic(`All fares · ${lap.time.toFixed(3)} s · ${lap.pickups} pickups`);
 });

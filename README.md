@@ -79,7 +79,7 @@ These cinematic angles show vehicle details. Pull back for playable steering.
 - **Brake** by pulling down 56–70 CSS pixels, depending on screen height, or holding Brake. A resting thumb near the bottom leaves your speed alone.
 - **Combine inputs** by continuing to steer during either swipe or by using the buttons with a second thumb. Flick for a burst or keep the swipe held for continuous input. On a keyboard use arrows or WASD, with Space as an extra boost key.
 
-One lap typically takes 60–90 seconds. The course compresses Salt River, Woodstock, the Foreshore, the harbour, Sea Point and the Civic Centre into a fictional circuit. The top display shows the district and distance left. Follow the minimap, line up for the automatic jump and cross the chequered line.
+One lap typically takes 60–90 seconds. The course compresses Salt River, Woodstock, the Foreshore, the harbour, Sea Point and the Civic Centre into a fictional circuit. The top display shows the district and distance left. The position display shows the distance to the next place, or your lead if you are first. Follow the minimap, line up for the automatic jump and cross the chequered line.
 
 For a fare, follow the blue **Fare left** or **Fare right** prompt. Enter the blue bay at 80 km/h or slower to pick up a commuter and earn up to 35% of a full boost gauge. You can also race straight through. The commuters stay on the pavement.
 

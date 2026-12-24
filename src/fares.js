@@ -17,6 +17,7 @@ export function serveFare(r, dt) {
   stop.taken = true;
   r.fares++;
   r.fareFlash = 1.35;
+  r.fareGain = Math.round(Math.min(1 - r.charge, fareReward) * 100);
   r.charge = Math.min(1, r.charge + fareReward);
   r.glow = 0.5;
   r.events.push("charge");

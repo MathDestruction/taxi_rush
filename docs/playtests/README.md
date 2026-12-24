@@ -24,7 +24,18 @@ This is the Phase 5 handling prototype. Check for **3 optional fares** on the st
 
 The three optional bays end around 274 m on the right in Salt River, 754 m on the left in Woodstock and 1,683 m on the right in Sea Point. Each bay is 24 m long. Try braking just before the first blue markings. Pause to check your fare count. Compare finishing time, fares, bolts, close passes and impacts after two runs.
 
-The clean two-thumb replay in [input.test.js](../../input.test.js) finishes first in 59.658 seconds with 22 bolts and zero impacts at 30, 60 and 120 Hz in both orientations. That scripted run skips the fares. It checks that a route stays open. It does not measure how easy it is for a person to drive it.
+### Racing the other taxis
+
+The gold and violet taxis have different cruising speeds. They accelerate to close a gap and ease off when they pull ahead. Both need lightning bolts for their fastest bursts. The top-left display gives your lead in metres when you are first, or the gap to the next place. **Done** means that rival has crossed the finish line.
+
+Two scripted routes in [input.test.js](../../input.test.js) check that a clean win is possible with either strategy.
+
+| Route | Time | Bolts | Close passes | Impacts |
+| --- | ---: | ---: | ---: | ---: |
+| Hold boost and skip the bays | 59.658 s | 22 | 0 | 0 |
+| Switch the second thumb to brake in each bay | 59.725 s | 21 | 1 | 0 |
+
+The first route replays at 30, 60 and 120 Hz in both orientations. The all-fares route uses a 30 Hz portrait recording. A separate [rival check](../../rivals.test.js) holds boost without steering and finishes third. The times describe specific inputs. The small difference between the two winning runs is not a general estimate of the cost of a fare.
 
 ### Rendering checks
 
