@@ -32,11 +32,35 @@ function build(type, color) {
   const bike = type === "bike";
   let rear;
   if (type === "hole") {
-    part(0x261f26, 0, 0.034, 0, 2.9, 0.1, 2.4, ball);
-    for (let i = 0; i < 9; i++) {
-      const angle = i * 0.7;
-      const x = Math.cos(angle) * 1.3;
-      part(0x806552, x, 0.06, Math.sin(angle), 0.55, 0.17, 0.42, ball);
+    // Broken asphalt with an alternating painted rim visible at a low angle.
+    part(0x141524, 0, 0.06, 0, 3.15, 1, 2.65, disc);
+    part(0x070815, 0, 0.075, 0, 2.58, 1, 2.1, disc);
+    for (let i = 0; i < 16; i++) {
+      const angle = (i * Math.PI) / 8;
+      const x = Math.sin(angle),
+        z = Math.cos(angle);
+      const stone = cube
+        .clone()
+        .scale(0.54, 0.14 + (i % 3) * 0.045, 0.32)
+        .rotateY(angle);
+      part(
+        i % 2 ? 0x272432 : 0xffb21c,
+        x * 1.36,
+        0.11,
+        z * 1.15,
+        1,
+        1,
+        1,
+        stone,
+      );
+      if (i % 3 === 0) {
+        const crack = cube
+          .clone()
+          .scale(0.085, 0.012, 0.78)
+          .rotateY(angle + 0.3);
+        part(0x171729, 1.78 * x, 0.052, 1.52 * z, 1, 1, 1, crack);
+        part(0x9b7457, 1.66 * x - 0.18, 0.08, 1.45 * z, 0.3, 0.24, 0.24, ball);
+      }
     }
   } else if (type === "charge") {
     const ring = new T.TorusGeometry(0.43, 0.075, 6, 16).toNonIndexed();

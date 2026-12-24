@@ -10,7 +10,7 @@ export const widths = {
   bakkie: 2.2,
   bus: 2.2,
   bike: 1.55,
-  hole: 1.65,
+  hole: 1.38,
   charge: 1.8,
 };
 const depths = { car: 4.2, bakkie: 4.7, bus: 6.8, bike: 3.1 };

@@ -1,5 +1,6 @@
 import { boostBlur } from "./boost.js";
 import { chase } from "./camera.js";
+import { showWarning } from "./warnings.js";
 import * as T from "three";
 import { bridge, gap, height, ramp } from "./course.js";
 import { frame, length, start } from "./track.js";
@@ -180,5 +181,6 @@ export function draw(r) {
   chase(camera, r, reduced.matches);
   backdrop.position.set(camera.position.x, 0, camera.position.z);
   renderer.render(scene, camera);
+  showWarning(r, camera);
   if (!reduced.matches) blur(camera, player.body, r.thrust);
 }

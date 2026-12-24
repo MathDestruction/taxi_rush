@@ -57,6 +57,18 @@ button:focus-visible {
 #hud > * {
   position: absolute;
 }
+#warning {
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 54px;
+  color: #ffda35;
+  filter: drop-shadow(0 1px 1px #fffad7);
+  transform-origin: bottom center;
+}
+#warning.danger {
+  color: #ff7146;
+}
 .dial {
   background: #10243cf2;
   border: 2px solid var(--cream);
